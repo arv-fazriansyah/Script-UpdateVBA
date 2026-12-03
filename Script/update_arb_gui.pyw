@@ -59,6 +59,19 @@ def strip_versi_prefix(stem: str) -> str:
     return stripped or stem
 
 
+def short_name(name: str, limit: int = 90) -> str:
+    """Pendekkan nama file panjang (tengah dipotong) agar kartu tetap ringkas."""
+    if len(name) <= limit:
+        return name
+    stem, suffix = os.path.splitext(name)
+    keep = limit - len(suffix) - 3
+    if keep < 6:
+        return name[:limit]
+    head = keep // 2
+    tail = keep - head
+    return f"{stem[:head]}...{stem[-tail:]}{suffix}"
+
+
 def fetch_versi(log) -> str:
     """Ambil versi dari server (TSV/JSON); fallback ke YEAR jika gagal."""
     url = f"{VERSION_URL}?npsn={urllib.parse.quote(str(NPSN))}"
@@ -349,9 +362,16 @@ class App:
             messagebox.showwarning("Perhatian", "File tidak ada")
             return
         self.file_path = Path(path)
-        self.file_var.set(self.file_path.name)
+        self.file_var.set(short_name(self.file_path.name))
+        self._fit_height()
         self._log("Siap")
         self._progress(0)
+
+    def _fit_height(self) -> None:
+        """Sesuaikan tinggi jendela agar tombol Update tidak tertutup."""
+        self.root.update_idletasks()
+        width = max(440, self.root.winfo_width())
+        self.root.geometry(f"{width}x{self.root.winfo_reqheight()}")
 
     def _log(self, msg: str) -> None:
         self.events.put((msg, None))
