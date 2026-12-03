@@ -60,20 +60,18 @@ def clean_versi(value: str) -> str:
     return re.sub(r'[\\/:*?"<>|]+', "-", value.strip()) or str(YEAR)
 
 
-DUPE_SUFFIX_RE = re.compile(r"_(?:[1-9]\d?)$")
-
-
 def strip_versi_prefix(stem: str) -> str:
-    """Buang prefix versi lama, mis. 'v26.11.2026 - ' dari nama file."""
-    stripped = VERSI_PREFIX_RE.sub("", stem, count=1).strip()
+    """Buang semua prefix versi, termasuk yang menumpuk.
+
+    Contoh: 'v26.11.2026 -v26.11.2026 - ARB - BOS' -> 'ARB - BOS'.
+    """
+    stripped = stem
+    while True:
+        nxt = VERSI_PREFIX_RE.sub("", stripped, count=1).strip()
+        if not nxt or nxt == stripped:
+            break
+        stripped = nxt
     return stripped or stem
-
-
-def strip_dupe_suffix(stem: str) -> str:
-    """Buang suffix duplikat buatan aplikasi, mis. '_1' atau '_1_1'."""
-    while DUPE_SUFFIX_RE.search(stem):
-        stem = DUPE_SUFFIX_RE.sub("", stem)
-    return stem
 
 
 def short_name(name: str, limit: int = 90) -> str:
@@ -256,24 +254,13 @@ def inject(target: Path, source: Path, log) -> None:
 
 
 def rename_hasil(target: Path, versi: str, log) -> Path:
-    base = strip_dupe_suffix(strip_versi_prefix(target.stem))
+    """Ganti prefix versi di nama file; tambahkan kalau belum ada."""
     versi = clean_versi(versi)
-    new_path = target.with_name(f"{versi} - {base}.xlsb")
-
-    # Jangan anggap file itu sendiri sebagai bentrok (ini sumber akumulasi _1_1).
-    if new_path != target and new_path.exists():
-        for i in range(1, 100):
-            candidate = target.with_name(f"{versi} - {base}_{i}.xlsb")
-            if candidate.exists():
-                if candidate == target:
-                    new_path = target
-                    break
-                continue
-            new_path = candidate
-            break
+    base = strip_versi_prefix(target.stem)
+    new_path = target.with_name(f"{versi} - {base}{target.suffix}")
 
     if new_path != target:
-        target.rename(new_path)
+        os.replace(target, new_path)  # timpa jika nama tujuan sudah ada
     log("Rename")
     return new_path
 
