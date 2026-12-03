@@ -43,9 +43,20 @@ BACKUP_DIR = BASE_DIR / f"BACKUP ARB {YEAR}"
 # ============================================================
 
 
+VERSI_PREFIX_RE = re.compile(
+    r"^\s*v?\d+(?:[.\-]\d+)*(?:\s*-\s*|\s*$)", re.IGNORECASE
+)
+
+
 def clean_versi(value: str) -> str:
     """Bersihkan versi agar aman sebagai nama file."""
     return re.sub(r'[\\/:*?"<>|]+', "-", value.strip()) or str(YEAR)
+
+
+def strip_versi_prefix(stem: str) -> str:
+    """Buang prefix versi lama, mis. 'v26.11.2026 - ' dari nama file."""
+    stripped = VERSI_PREFIX_RE.sub("", stem, count=1).strip()
+    return stripped or stem
 
 
 def fetch_versi(log) -> str:
@@ -184,12 +195,14 @@ def inject(target: Path, source: Path, log) -> None:
 
 
 def rename_hasil(target: Path, versi: str, log) -> Path:
-    new_name = f"{versi} - {target.stem}.xlsb"
+    base = strip_versi_prefix(target.stem)
+    versi = clean_versi(versi)
+    new_name = f"{versi} - {base}.xlsb"
     new_path = target.with_name(new_name)
 
     if new_path.exists():
         for i in range(1, 100):
-            candidate = target.with_name(f"{versi} - {target.stem}_{i}.xlsb")
+            candidate = target.with_name(f"{versi} - {base}_{i}.xlsb")
             if not candidate.exists():
                 new_path = candidate
                 break
