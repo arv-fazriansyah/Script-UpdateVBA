@@ -14,6 +14,7 @@ import os
 import queue
 import re
 import shutil
+import sys
 import tempfile
 import threading
 import urllib.parse
@@ -26,7 +27,13 @@ from tkinterdnd2 import DND_FILES, TkinterDnD
 # ============================================================
 # KONFIGURASI (ubah sesuai kebutuhan)
 # ============================================================
-BASE_DIR = Path(__file__).resolve().parent
+# Saat dijalankan sebagai .exe (PyInstaller onefile), __file__ ada di folder temp,
+# jadi pakai lokasi .exe agar folder backup tetap di sebelah aplikasi.
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 YEAR = 2027
 
 # Server versi
@@ -53,10 +60,20 @@ def clean_versi(value: str) -> str:
     return re.sub(r'[\\/:*?"<>|]+', "-", value.strip()) or str(YEAR)
 
 
+DUPE_SUFFIX_RE = re.compile(r"_(?:[1-9]\d?)$")
+
+
 def strip_versi_prefix(stem: str) -> str:
     """Buang prefix versi lama, mis. 'v26.11.2026 - ' dari nama file."""
     stripped = VERSI_PREFIX_RE.sub("", stem, count=1).strip()
     return stripped or stem
+
+
+def strip_dupe_suffix(stem: str) -> str:
+    """Buang suffix duplikat buatan aplikasi, mis. '_1' atau '_1_1'."""
+    while DUPE_SUFFIX_RE.search(stem):
+        stem = DUPE_SUFFIX_RE.sub("", stem)
+    return stem
 
 
 def short_name(name: str, limit: int = 90) -> str:
@@ -70,6 +87,16 @@ def short_name(name: str, limit: int = 90) -> str:
     head = keep // 2
     tail = keep - head
     return f"{stem[:head]}...{stem[-tail:]}{suffix}"
+
+
+LOCK_MSG = (
+    "File masih terbuka!\n"
+    "Tutup dulu file tersebut, lalu klik Update lagi."
+)
+
+
+class FileLockedError(Exception):
+    """File target masih dipakai aplikasi lain."""
 
 
 def fetch_versi(log) -> str:
@@ -180,6 +207,17 @@ def backup(target: Path, log) -> None:
     log("Backup")
 
 
+def is_locked(path: Path) -> bool:
+    """True jika file sedang dibuka aplikasi lain (mis. Excel)."""
+    try:
+        with open(path, "r+b"):
+            return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+
+
 def inject(target: Path, source: Path, log) -> None:
     source_files = {}
     for p in source.rglob("*"):
@@ -189,38 +227,53 @@ def inject(target: Path, source: Path, log) -> None:
         raise RuntimeError("Source kosong.")
 
     tmp_target = target.with_name(target.stem + ".tmp" + target.suffix)
-    with zipfile.ZipFile(target, "r") as zin, zipfile.ZipFile(
-        tmp_target, "w", zipfile.ZIP_DEFLATED
-    ) as zout:
-        for info in zin.infolist():
-            if info.filename in source_files:
-                continue
-            zout.writestr(info, zin.read(info))
+    try:
+        with zipfile.ZipFile(target, "r") as zin, zipfile.ZipFile(
+            tmp_target, "w", zipfile.ZIP_DEFLATED
+        ) as zout:
+            for info in zin.infolist():
+                if info.filename in source_files:
+                    continue
+                zout.writestr(info, zin.read(info))
 
-        for arc, path in source_files.items():
-            with path.open("rb") as f:
-                zout.writestr(
-                    zipfile.ZipInfo(arc), f.read(), compress_type=zipfile.ZIP_DEFLATED
-                )
+            for arc, path in source_files.items():
+                with path.open("rb") as f:
+                    zout.writestr(
+                        zipfile.ZipInfo(arc),
+                        f.read(),
+                        compress_type=zipfile.ZIP_DEFLATED,
+                    )
 
-    os.replace(tmp_target, target)
+        os.replace(tmp_target, target)
+    except Exception:
+        if tmp_target.exists():
+            try:
+                tmp_target.unlink()
+            except OSError:
+                pass
+        raise
     log("Suntik")
 
 
 def rename_hasil(target: Path, versi: str, log) -> Path:
-    base = strip_versi_prefix(target.stem)
+    base = strip_dupe_suffix(strip_versi_prefix(target.stem))
     versi = clean_versi(versi)
-    new_name = f"{versi} - {base}.xlsb"
-    new_path = target.with_name(new_name)
+    new_path = target.with_name(f"{versi} - {base}.xlsb")
 
-    if new_path.exists():
+    # Jangan anggap file itu sendiri sebagai bentrok (ini sumber akumulasi _1_1).
+    if new_path != target and new_path.exists():
         for i in range(1, 100):
             candidate = target.with_name(f"{versi} - {base}_{i}.xlsb")
-            if not candidate.exists():
-                new_path = candidate
-                break
+            if candidate.exists():
+                if candidate == target:
+                    new_path = target
+                    break
+                continue
+            new_path = candidate
+            break
 
-    target.rename(new_path)
+    if new_path != target:
+        target.rename(new_path)
     log("Rename")
     return new_path
 
@@ -233,6 +286,7 @@ class App:
         self.root.configure(bg="#0F172A")
 
         self.events: queue.Queue[tuple[str | None, float | None]] = queue.Queue()
+        self.errors: queue.Queue[str] = queue.Queue()
         self.running = False
         self.file_path: Path | None = None
         self.status_var = StringVar(value="Siap")
@@ -379,6 +433,9 @@ class App:
     def _progress(self, value: float) -> None:
         self.events.put((None, value))
 
+    def _error(self, msg: str) -> None:
+        self.errors.put(msg)
+
     def _poll(self) -> None:
         while True:
             try:
@@ -389,6 +446,14 @@ class App:
                 self.status_var.set(text)
             if value is not None:
                 self.progress["value"] = value
+
+        while True:
+            try:
+                msg = self.errors.get_nowait()
+            except queue.Empty:
+                break
+            messagebox.showerror("Gagal Update", msg)
+
         self.root.after(100, self._poll)
 
     def _start(self) -> None:
@@ -397,17 +462,28 @@ class App:
         if self.file_path is None:
             messagebox.showwarning("Perhatian", "Pilih file dulu")
             return
+        if is_locked(self.file_path):
+            messagebox.showwarning("File Terbuka", LOCK_MSG)
+            return
         self.running = True
         self.btn_update.config(state="disabled")
         threading.Thread(
             target=self._worker, args=(self.file_path,), daemon=True
         ).start()
 
+    def _apply_renamed(self, path: Path) -> None:
+        self.file_path = path
+        self.file_var.set(short_name(path.name))
+        self._fit_height()
+
     def _worker(self, target: Path) -> None:
         cleanup_dir = None
         try:
             self._log("Mulai")
             self._progress(5)
+
+            if is_locked(target):
+                raise FileLockedError()
 
             versi = fetch_versi(self._log)
             self._progress(15)
@@ -421,12 +497,20 @@ class App:
             inject(target, source, self._log)
             self._progress(80)
 
-            rename_hasil(target, versi, self._log)
+            new_path = rename_hasil(target, versi, self._log)
+            self.root.after(0, lambda: self._apply_renamed(new_path))
             self._progress(95)
 
             self._log("Selesai")
-        except Exception:
+        except FileLockedError:
+            self._log("File terbuka")
+            self._error(LOCK_MSG)
+        except PermissionError:
             self._log("Gagal")
+            self._error(f"File tidak bisa ditulis.\n\n{LOCK_MSG}")
+        except Exception as exc:
+            self._log("Gagal")
+            self._error(f"Update gagal:\n{exc}")
         finally:
             if cleanup_dir is not None and cleanup_dir.exists():
                 shutil.rmtree(cleanup_dir)
