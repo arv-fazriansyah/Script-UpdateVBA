@@ -1,0 +1,8 @@
+# state internal agent
+.ijfw/
+
+# backup database ARKAS — melebihi batas 100MB GitHub
+Script/hasil/backup/
+Script/hasil/**/*.db
+Script/hasil/**/*.db-shm
+Script/hasil/**/*.db-wal

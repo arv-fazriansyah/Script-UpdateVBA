@@ -1,0 +1,86 @@
+sumber_dana,kode_kegiatan,kode_rekening,uraian,volume,satuan,harga_satuan,jumlah,tahun_anggaran,bulan,baris_excel
+BOS Reguler,03.02.02.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,15000,Lembar,400,6000000,2027,2,2
+BOS Reguler,03.03.06.,5.1.02.01.01.0036,Peluit-Tali Bahan Nylon,2,Buah,135000,270000,2027,2,3
+BOS Reguler,03.03.06.,5.1.02.01.01.0036,"Matras/Tikar-Matras Gulung, Ukuran 200 × 180 cm",1,Buah,345000,345000,2027,1,4
+BOS Reguler,03.03.06.,5.1.02.01.01.0036,Goodiebag-Ukuran 40 x 10 x 50 Cm,20,Pcs,5000,100000,2027,1,5
+BOS Reguler,07.12.01.,5.1.02.02.01.0013,Vani (0162778679230113),6,orang / bulan,1000000,6000000,2027,1,6
+BOS Reguler,03.01.01.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,118,Orang / Kali,50000,5900000,2027,2,7
+BOS Reguler,03.01.01.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,2,8
+BOS Reguler,05.02.02.,5.1.02.01.01.0026,Cetak Dokumen-Dokumen Pengantar Nota Keuangan,47,Buku,32600,1532200,2027,2,9
+BOS Reguler,04.06.02.,5.1.02.04.01.0003,"Beban Perjalanan Dinas Dalam Kota-Biaya Transport Roda 2 Dalam Kota ASN/Non ASN  Wilayah II  Kec. Batujajar, Cihampelas, Lembang  (Atcost /pengeluaran riil)",16,Orang / Hari,125000,2000000,2027,2,10
+BOS Reguler,04.06.02.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,118,Orang / Kali,50000,5900000,2027,2,11
+BOS Reguler,04.06.02.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,2,12
+BOS Reguler,08.04.03.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,30000,Lembar,400,12000000,2027,3,13
+BOS Reguler,08.04.03.,5.1.02.01.01.0026,Penjilidan-Jilid Cover s.d 450 lembar,10,Buku,60800,608000,2027,3,14
+BOS Reguler,08.04.03.,5.1.02.01.01.0026,"Alat Tulis Kantor Lainnya-Cetak Brosur Ukuran A4, 2 Sisi",592,Lembar,1000,592000,2027,3,15
+BOS Reguler,05.02.05.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,7544,Lembar,400,3017600,2027,3,16
+BOS Reguler,02.03.01.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,3,17
+BOS Reguler,06.05.04.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,60,Orang / Kali,50000,3000000,2027,4,18
+BOS Reguler,06.05.04.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,4,19
+BOS Reguler,08.04.04.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,22000,Lembar,400,8800000,2027,4,20
+BOS Reguler,04.06.05.,5.1.02.02.12.0001,Beban Kursus Singkat/Pelatihan-Biaya Pelatihan Peningkatan Kompetensi Pengadaan Barang/Jasa,1,Paket,7500000,7500000,2027,5,21
+BOS Reguler,04.06.05.,5.1.02.02.12.0001,Beban Kursus Singkat/Pelatihan-Biaya Pelatihan Peningkatan Kompetensi Pengadaan Barang/Jasa,1,Paket,4250000,4250000,2027,5,22
+BOS Reguler,04.06.05.,5.1.02.02.12.0001,"Beban Kursus Singkat/Pelatihan-Uang Saku Pelatihan
+Kerja",5,Orang / Hari,50000,250000,2027,5,23
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,Alat Tulis-Pensil 2B Isi 12 Pcs,30,Pak,68900,2067000,2027,6,24
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Alat Tulis Kantor Lainnya-Buku Folio Ukuran 100 Lembar, Sampul Keras",80,Buah,25000,2000000,2027,6,25
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Ordner Dan Map-Map Snelhecter Ukuran F4/Folio, Isi 12 Pcs",70,Buah,34400,2408000,2027,6,26
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Alat Tulis-Bolpoin Warna Hitam, Ketebalan 0,7 mm, Isi 12 Pcs",40,Lusin,29300,1172000,2027,6,27
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Alat Tulis Kantor Lainnya-Buku Agenda Ukuran A5, Isi 80-192 Lembar, Sampul Keras",30,Buah,36900,1107000,2027,6,28
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Alat Tulis Kantor Lainnya-Box File Bahan PVC, Ukuran 25.5x11x33 Cm",30,Buah,41800,1254000,2027,6,29
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Alat Tulis Kantor Lainnya-Dus Arsip Bahan Kardus, Ukuran Besar",20,Buah,51700,1034000,2027,6,30
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,Staples-Staples Nomor 10,10,Buah,21800,218000,2027,6,31
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Isi Staples-Isi Staples Nomor 3, Isi 20 Box",30,Pak,47700,1431000,2027,6,32
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Penjepit Kertas-Nomor 105, Isi 12 Pcs",30,Pak,7300,219000,2027,6,33
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,Alat Tulis-Bolpoin Warna Biru,300,Pcs,3700,1110000,2027,6,34
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,Staples-Staples Nomor 3,25,Buah,55900,1397500,2027,6,35
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Ordner Dan Map-Map Batik Ukuran F4/Folio, Bahan Kertas Tebal",20,Buah,11900,238000,2027,6,36
+BOS Reguler,06.05.01.,5.1.02.01.01.0024,"Cutter (Alat Tulis Kantor)-Isi Pisau Cutter Kecil Ukuran A-100, Isi 5 Pcs",1,Pak,5500,5500,2027,6,37
+BOS Reguler,03.02.02.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,15000,Lembar,400,6000000,2027,7,38
+BOS Reguler,03.01.03.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,138,Orang / Kali,50000,6900000,2027,7,39
+BOS Reguler,03.01.03.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,7,40
+BOS Reguler,05.02.05.,5.1.02.01.01.0026,Cetak Buku-Laporan/ Dokumen/ Undang-Undang/ Buku : Buku/Dokumen Laporan,60,Buku,291300,17478000,2027,8,41
+BOS Reguler,07.05.03.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,100,Orang / Kali,50000,5000000,2027,8,42
+BOS Reguler,07.05.03.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,8,43
+BOS Reguler,07.05.03.,5.1.02.01.01.0026,Bahan Cetak-Cetak Spanduk Bahan Flexy 440 Gsm,6,M2,104600,627600,2027,8,44
+BOS Reguler,07.05.03.,5.1.02.01.01.0026,"Alat Tulis Kantor Lainnya-Cetak X Banner Bahan Flexy 340 Gsm, Ukuran 60 x 160 Cm",4,Buah,124200,496800,2027,8,45
+BOS Reguler,08.04.01.,5.1.02.01.01.0026,Bahan Cetak-Cetak Spanduk Bahan Flexy 440 Gsm,10,M2,104600,1046000,2027,9,46
+BOS Reguler,08.04.01.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,40,Orang / Kali,50000,2000000,2027,9,47
+BOS Reguler,08.04.01.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,40,Orang / Kali,21000,840000,2027,9,48
+BOS Reguler,06.05.06.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,60,Orang / Kali,50000,3000000,2027,9,49
+BOS Reguler,06.05.06.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,101,Orang / Kali,21000,2121000,2027,9,50
+BOS Reguler,05.02.01.,5.1.02.01.01.0026,Penjilidan-Jilid Cover s.d 750 lembar,20,Buku,79100,1582000,2027,10,51
+BOS Reguler,05.02.01.,5.1.02.01.01.0026,Penjilidan-Jilid Cover s.d 450 lembar,40,Buku,60800,2432000,2027,10,52
+BOS Reguler,05.02.01.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,20000,Lembar,400,8000000,2027,10,53
+BOS Reguler,05.02.01.,5.1.02.01.01.0026,Penjilidan-Jilid Cover s.d 150 lembar,36,Buku,50700,1825200,2027,10,54
+BOS Reguler,08.04.04.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,30000,Lembar,400,12000000,2027,11,55
+BOS Reguler,08.04.04.,5.1.02.01.01.0026,"Alat Tulis Kantor Lainnya-Cetak Brosur Ukuran A4, 1 Sisi",1600,Lembar,500,800000,2027,11,56
+BOS Reguler,07.05.02.,5.1.02.01.01.0026,Bahan Cetak-Fotokopi  Hitam Putih,1302,Lembar,400,520800,2027,11,57
+BOS Reguler,07.05.02.,5.1.02.01.01.0026,"Alat Tulis Kantor Lainnya-Cetak Brosur Ukuran A4, 1 Sisi",920,Lembar,500,460000,2027,11,58
+BOS Reguler,06.05.02.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Makan Box,100,Orang / Kali,50000,5000000,2027,12,59
+BOS Reguler,06.05.02.,5.1.02.01.01.0052,Beban Makanan dan Minuman Rapat-Jamuan Snack Box,100,Orang / Kali,21000,2100000,2027,12,60
+BOS Reguler,07.05.06.,5.1.02.04.01.0003,"Beban Perjalanan Dinas Dalam Kota-Biaya Transport Roda 2 Dalam Kota ASN/Non ASN  Wilayah II  Kec. Batujajar, Cihampelas, Lembang  (Atcost /pengeluaran riil)",40,Orang / Hari,125000,5000000,2027,12,61
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,1,62
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,2,63
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,3,64
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,4,65
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,5,66
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,6,67
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,7,68
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,8,69
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,9,70
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,10,71
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,11,72
+BOS Reguler,06.07.01.,5.1.02.02.01.0061,Beban Tagihan Listrik-Golongan R-1/ TR daya 2.200 VA (tarif listrik rumah tangga).,350,Kwh,1444,505400,2027,12,73
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,1,74
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,2,75
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,3,76
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,4,77
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,5,78
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,6,79
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,7,80
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,8,81
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,9,82
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,10,83
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,11,84
+BOS Reguler,06.07.05.,5.1.02.02.01.0063,Beban Kawat/Faksimili/Internet/TV Berlangganan-Layanan Internet Fix 20 mbps (Internet + Telpon 100 menit + channel tv),1,Bulan,445000,445000,2027,12,85

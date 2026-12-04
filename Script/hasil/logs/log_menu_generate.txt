@@ -1,0 +1,10 @@
+TOOL VERSION: 2026.11.27-v8
+Database: C:\Users\Acer\AppData\Roaming\Arkas\arkas.db
+[2K[32m⠙[0m [36mGENERATE[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/1[2K[32m⠹[0m [36mGENERATE[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/1rencana: 84 baris lolos | dilewati 0 | tahun 2027 | total 192,960,000 | tanpa id_barang 1
+RINGKASAN: input 84 | lolos 84 | dilewati 0
+LAPORAN DILEWATI: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\daftar_dilewati.json
+ditulis: pkl D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\rkas2027_final.pkl
+ditulis: csv D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\rkas_2027_full_sekolah.csv
+ditulis: xlsx D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\rkas_2027_full_sekolah.xlsx
+ditulis: ptk_ref.json | referensi PTK: 0
+SELESAI. Satu file XLSX sudah cukup. Langkah berikutnya: deteksi lalu inject.

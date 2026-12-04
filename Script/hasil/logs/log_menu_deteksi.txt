@@ -1,0 +1,45 @@
+TOOL VERSION: 2026.11.27-v8
+PASS  database ARKAS ditemukan | C:\Users\Acer\AppData\Roaming\Arkas\arkas.db
+[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2PASS  kunci & cipher valid (baca tabel)
+PASS  mst_sekolah aktif tepat 1 baris | [('Esd-cPUsEeC53G0MaAhC3Q', 'SD NEGERI PASIRHALANG', '20205293', 5, 190, 'AZH7')]
+PASS  sekolah_id cocok: mst_sekolah | Esd-cPUsEeC53G0MaAhC3Q
+PASS  sekolah_id cocok: app_config.sekolah_id | Esd-cPUsEeC53G0MaAhC3Q
+PASS  sekolah_id cocok: pagu_anggaran.sekolah_id | Esd-cPUsEeC53G0MaAhC3Q
+PASS  sekolah_id cocok: anggaran | Esd-cPUsEeC53G0MaAhC3Q
+PASS  instansi: kode_instansi (NPSN) cocok | 20205293 vs 20205293
+PASS  instansi: nama cocok | SD NEGERI PASIRHALANG vs SD NEGERI PASIRHALANG
+PASS  tahun konsisten (app_config vs pagu) | 2027
+PASS  anggaran 2027 aktif tepat 1 baris | [('fhrLJMU2EEmih0xolM2nww', 192960000, 0, 0)]
+PASS  pagu anggaran = pagu config | 192960000 vs 192960000
+PASS  anggaran belum disahkan (is_approve=0) | 0
+PASS  sumber dana di anggaran = config
+PASS  ref_kode 2027 untuk bentuk=5, sumber=1 tersedia | 162 kegiatan
+PASS  ref_rekening 2027 tersedia
+PASS  ref_periode 81..92 lengkap | [81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]
+PASS  rapbs 2027 aktif = 0 (siap inject) | 0 baris
+[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2PASS  integrity_check ok
+PASS  tidak ada file -wal aktif
+PASS  file rencana CSV ada | D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\rkas_2027_full_sekolah.csv
+PASS  rencana tidak kosong | 84
+PASS referensi XLSX tidak dipakai (id_barang diverifikasi langsung dari DB)
+PASS semua baris lolos referensi tidak ada yang dilewati.
+PASS  sisa baris lolos tidak kosong | 84
+PASS  total rencana tidak melebihi pagu | 192,960,000 vs 192,960,000
+LAPORAN DILEWATI: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\daftar_dilewati.json
+[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠦[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠇[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠴[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠧[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠏[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠋[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠹[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠼[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠙[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2[2K[32m⠸[0m [36mDETEKSI[0m [38;5;237m━━━━━━━━━━━━━━━━━━━━[0m 0/2SIDIK STRUKTUR: 1608d8e5845531f2b758ff7994f632d85fd2ccc42ca18014b0eed14190fe443b
+     tabel=2ef6ab8d560d043dfea92e107cd5944071b3c90a4f131141e415c9d241fe7492 kolom=f0601837d41d5957237cc796ba0092407a12d1cb1523b6d4e7773ece175485bf id_rapbs=dc298abbea874c4d65bef2e26228bacf22453806609e35d094b7b9415b1e4100
+
+MANIFEST: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\manifest_sekolah.json
+IDENTITAS RENCANA: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\identitas_rencana.json
+
+== RINGKASAN VARIABEL UNTUK INJECT ==
+  db_path                  = C:\Users\Acer\AppData\Roaming\Arkas\arkas.db
+  SEK (sekolah_id)         = Esd-cPUsEeC53G0MaAhC3Q
+  IDA (id_anggaran)        = fhrLJMU2EEmih0xolM2nww
+  TOTAL (pagu)             = 192960000
+  tahun                    = 2027
+  sumber_dana_id           = 1
+  bentuk_pendidikan_id     = 5
+  npsn                     = 20205293
+
+RINGKASAN: SEMUA LOLOS - aman lanjut inject

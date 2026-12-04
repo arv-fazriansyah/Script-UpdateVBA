@@ -1,0 +1,19 @@
+{
+  "status": "LOLOS",
+  "sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q",
+  "npsn": "20205293",
+  "nama_sekolah": "SD NEGERI PASIRHALANG",
+  "tahun": 2027,
+  "pagu": 192960000,
+  "db_path": "C:\\Users\\Acer\\AppData\\Roaming\\Arkas\\arkas.db",
+  "files": {
+    "pkl": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\hasil\\rkas2027_final.pkl",
+    "csv": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\hasil\\rkas_2027_full_sekolah.csv"
+  },
+  "sha256": {
+    "pkl": "7752659a20b38afd52a5c0d76f8bf4bcff0eb5a9f997c76a77645becd612abc3",
+    "csv": "f3b4cf88294f051ce32f3844b81556cf03dc79c9b928a23e14c6d032017a05f1"
+  },
+  "struktur_fingerprint": "1608d8e5845531f2b758ff7994f632d85fd2ccc42ca18014b0eed14190fe443b",
+  "catatan": "Dihasilkan otomatis oleh deteksi_variabel.py. Jangan edit manual; jalankan ulang deteksi bila file rencana diganti atau struktur database berubah."
+}

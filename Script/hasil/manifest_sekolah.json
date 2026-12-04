@@ -1,0 +1,109 @@
+{
+  "status": "LOLOS",
+  "tool_version": "2026.11.27-v8",
+  "db_path": "C:\\Users\\Acer\\AppData\\Roaming\\Arkas\\arkas.db",
+  "key_sumber": "ditanam di skrip",
+  "cipher_compatibility": 4,
+  "sekolah": {
+    "sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q",
+    "nama": "SD NEGERI PASIRHALANG",
+    "npsn": "20205293",
+    "sekolah_id_guid": "707ec712-2cf5-e011-b9dc-6d0c680842dd",
+    "bentuk_pendidikan_id": 5,
+    "jumlah_siswa": 190,
+    "kode_registrasi": "AZH7",
+    "instansi_id": "Esd-cPUsEeC53G0MaAhC3Q",
+    "sumber_crosscheck": {
+      "mst_sekolah": "Esd-cPUsEeC53G0MaAhC3Q",
+      "app_config.sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q",
+      "pagu_anggaran.sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q",
+      "anggaran": "Esd-cPUsEeC53G0MaAhC3Q"
+    }
+  },
+  "anggaran": {
+    "tahun": 2027,
+    "id_anggaran": "fhrLJMU2EEmih0xolM2nww",
+    "pagu": 192960000,
+    "sumber_dana_id": 1,
+    "is_approve": 0
+  },
+  "referensi": {
+    "ref_kode_tersedia": 162,
+    "ref_rekening_2027": 390
+  },
+  "struktur": {
+    "versi": "1.0",
+    "tahun": 2027,
+    "tabel": "2ef6ab8d560d043dfea92e107cd5944071b3c90a4f131141e415c9d241fe7492",
+    "kolom": "f0601837d41d5957237cc796ba0092407a12d1cb1523b6d4e7773ece175485bf",
+    "jumlah": {
+      "mst_sekolah": 1,
+      "instansi": 1,
+      "anggaran": 18,
+      "rapbs": 3655,
+      "rapbs_periode": 5770,
+      "rapbs_ptk": 32,
+      "ref_kode": 13058,
+      "ref_rekening": 1560,
+      "ref_acuan_barang": 579720,
+      "ref_periode": 16,
+      "ref_satuan": 43,
+      "ptk": 50,
+      "salur": 2,
+      "sekolah_history": 9,
+      "pengesahan": 0
+    },
+    "id_rapbs": "dc298abbea874c4d65bef2e26228bacf22453806609e35d094b7b9415b1e4100",
+    "id_rapbs_periode": "4fe16d028c1c43d9bfd5b5dc91af6c8f7da54527ae5a80faa3c948144d9a680c",
+    "id_ptk": "76e525b457da5bde5b74b8e97ce33e2db9eecaea725881b0d96f2881218d7a6e",
+    "referensi": {
+      "ref_kode": "372b4b3b20e5e5035cbba808549797b680efaa283c3462ed101c5159d6708a88",
+      "ref_rekening": "99e57aceccafa1b9f06a1a1db3c35659e5db2ad59bcf5477748d067daf08297c",
+      "ref_acuan_barang": "417ed64b14c7f16dd87dd30d7efd1ef1cdcb66ac7d4fa009be25b2fd8995b293",
+      "ptk": "074e949eb3f4c92b7d7e149d04385c655d49e9c89cd4f09616ebf43ecb3c2cfc"
+    },
+    "konfigurasi": {
+      "sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q",
+      "tahun_aktif": "2027",
+      "tahun": "2027",
+      "version_app": "4.3.2",
+      "id_sync_pengajuan_kk_2027_1": "32355a0e-e761-4294-a6b0-bed90b43368f",
+      "pagu_anggaran": "aae6af90ae85c1a15cce0118ddfcc70c4b04d7705a5891220e5943c325f21750",
+      "last_sync_log": "4f6cb5003ce0f9627bbe487ec521d1755dac16cfd153e4850334e22c47cf59d5",
+      "konfirmasi_dinas": "c330b944940a8f1d9863053036539e096552a64efe0c80b6910c16bd7b6f1586",
+      "tenggat_penganggaran": "1836fc879ee68c4c1780ea41e5d9259ac208df8ef3220afeda9212690b0204c6"
+    },
+    "status_anggaran": [
+      [
+        "fhrLJMU2EEmih0xolM2nww",
+        192960000,
+        0,
+        0
+      ]
+    ],
+    "fingerprint": "1608d8e5845531f2b758ff7994f632d85fd2ccc42ca18014b0eed14190fe443b"
+  },
+  "plan": {
+    "file": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\hasil\\rkas2027_final.pkl",
+    "baris": 84,
+    "total": 192960000,
+    "errors": [],
+    "files": {
+      "pkl": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\hasil\\rkas2027_final.pkl",
+      "csv": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\hasil\\rkas_2027_full_sekolah.csv"
+    },
+    "sha256": {
+      "pkl": "7752659a20b38afd52a5c0d76f8bf4bcff0eb5a9f997c76a77645becd612abc3",
+      "csv": "f3b4cf88294f051ce32f3844b81556cf03dc79c9b928a23e14c6d032017a05f1"
+    },
+    "mode": "lolos-saja",
+    "dilewati": [],
+    "jumlah_dilewati": 0,
+    "sisa_pagu": 0,
+    "total_pagu": 192960000,
+    "ptk": {
+      "5": "L9EFiqgNmkSM9yJNg8t7Ag"
+    }
+  },
+  "errors": []
+}

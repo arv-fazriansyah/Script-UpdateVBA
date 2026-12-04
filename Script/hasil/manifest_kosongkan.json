@@ -1,0 +1,13 @@
+{
+  "status": "LOLOS",
+  "tool_version": "2026.11.27-v8",
+  "db_path": "C:\\Users\\Acer\\AppData\\Roaming\\Arkas\\arkas.db",
+  "sumber": "dibuat otomatis dari database (menu 6 tanpa fase menu 2)",
+  "sekolah": {
+    "sekolah_id": "Esd-cPUsEeC53G0MaAhC3Q"
+  },
+  "anggaran": {
+    "tahun": 2027,
+    "id_anggaran": "fhrLJMU2EEmih0xolM2nww"
+  }
+}

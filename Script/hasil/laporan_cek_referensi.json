@@ -1,0 +1,25 @@
+{
+  "database": "C:\\Users\\Acer\\AppData\\Roaming\\Arkas\\arkas.db",
+  "excel": "D:\\project\\update-scriptVBA\\Script-UpdateVBA\\Script\\rkas_2027_full_sekolah.xlsx",
+  "versi_arkas": "4.3.2",
+  "versi_harapan": "4.3.2",
+  "versi_ok": true,
+  "tahun": 2027,
+  "sumber_dana_id": 1,
+  "bentuk_pendidikan_id": 5,
+  "referensi": {
+    "ref_kode": 162,
+    "ref_rekening": 390,
+    "ref_acuan_barang": 149380
+  },
+  "mode": "lolos-saja",
+  "jumlah_baris": 84,
+  "jumlah_masalah": 0,
+  "jenis": {},
+  "jumlah_dilewati": 0,
+  "jumlah_lolos": 84,
+  "masalah": [],
+  "waktu": "2026-12-03T15:14:15",
+  "dilewati": [],
+  "batas": "Pemeriksaan lokal. Penerimaan MARKAS/SIPD tetap dicek di UI."
+}

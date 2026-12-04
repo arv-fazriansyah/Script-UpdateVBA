@@ -1,0 +1,15 @@
+{
+  "mode": "lolos-saja",
+  "waktu": "2026-12-03T15:14:36",
+  "sumber": [
+    "deteksi_variabel",
+    "generate_rencana"
+  ],
+  "total_input": 84,
+  "lolos": 84,
+  "dilewati": [],
+  "tahun": 2027,
+  "total_rencana": 192960000,
+  "pagu": 192960000,
+  "sisa_pagu": 0
+}

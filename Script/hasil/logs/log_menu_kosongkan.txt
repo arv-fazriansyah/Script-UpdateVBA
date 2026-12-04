@@ -1,0 +1,17 @@
+TOOL VERSION: 2026.11.27-v8
+KONFIRMASI OK: KOSONGKAN-2027
+PASS  database ada | C:\Users\Acer\AppData\Roaming\Arkas\arkas.db
+PASS  database tidak dikunci proses lain
+INFO pengecekan memakai uji kunci tulis (bukan nama proses).
+PASS  kunci/cipher valid
+PASS  integrity_check ok
+PASS  sekolah_id DB == manifest
+PASS  header anggaran sesuai manifest | [(192960000, 0)]
+PASS  ada baris 2027 aktif untuk dihapus | 84 baris
+AKAN DI-NONAKTIFKAN: 84 rapbs, 84 periode | total Rp 192,960,000
+PASS  backup SHA256 == live | 517f626b08e99c8016ff353fe4892c6ff62f3b9ab939a038a66d538c31ff70c7 vs 517f626b08e99c8016ff353fe4892c6ff62f3b9ab939a038a66d538c31ff70c7
+BACKUP: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\backup\arkas_20261203_154212_before_hapus_2027.db
+VERIFIKASI: sisa 2027 aktif=0 | periode aktif=0 | header=(192960000, 0)
+HAPUS 2027 BERHASIL (soft-delete, COMMIT)
+DAFTAR ID: D:\project\update-scriptVBA\Script-UpdateVBA\Script\hasil\hapus_2027_ids.json
+Catatan: file ini HANYA menghapus data lokal. Jika sudah disahkan/sinkron ke MARKAS, koordinasikan dengan admin sebelum mengulang inject.
