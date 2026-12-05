@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "SIMULASI_CLI_v7.py", line 1913, in <module>
+  File "SIMULASI_CLI_v7.py", line 1890, in main
+  File "SIMULASI_CLI_v7.py", line 1766, in do_validasi
+  File "SIMULASI_CLI_v7.py", line 997, in run_tool
+PermissionError: [Errno 13] Permission denied: 'D:\\project\\update-scriptVBA\\Script-UpdateVBA\\tools-arkas\\hasil\\logs\\log_validasi_referensi.txt'
