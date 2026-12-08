@@ -274,6 +274,7 @@ class App:
 
         self.events: queue.Queue[tuple[str | None, float | None]] = queue.Queue()
         self.errors: queue.Queue[str] = queue.Queue()
+        self.notices: queue.Queue[str] = queue.Queue()
         self.running = False
         self.file_path: Path | None = None
         self.status_var = StringVar(value="Siap")
@@ -423,6 +424,9 @@ class App:
     def _error(self, msg: str) -> None:
         self.errors.put(msg)
 
+    def _notify(self, msg: str) -> None:
+        self.notices.put(msg)
+
     def _poll(self) -> None:
         while True:
             try:
@@ -440,6 +444,13 @@ class App:
             except queue.Empty:
                 break
             messagebox.showerror("Gagal Update", msg)
+
+        while True:
+            try:
+                msg = self.notices.get_nowait()
+            except queue.Empty:
+                break
+            messagebox.showinfo("Update Selesai", msg, parent=self.root)
 
         self.root.after(100, self._poll)
 
@@ -489,6 +500,12 @@ class App:
             self._progress(95)
 
             self._log("Selesai")
+            self._notify(
+                "File berhasil di-update!\n\n"
+                f"Nama file:\n{new_path.name}\n\n"
+                f"Versi: {versi}\n"
+                f"Backup: {BACKUP_DIR}"
+            )
         except FileLockedError:
             self._log("File terbuka")
             self._error(LOCK_MSG)
