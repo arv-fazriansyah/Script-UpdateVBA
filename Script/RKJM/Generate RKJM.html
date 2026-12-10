@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Templat RKJM Dinamis — Impor Otomatis Rapor Pendidikan</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #1E5B70;
+    --red-doc: #C00000;
+    --gray-sub: #E2E8F0;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #1E293B;
+    --muted: #475569;
+    --green-bg: #DCFCE7; --green-tx: #166534;
+    --amber-bg: #FEF3C7; --amber-tx: #92400E;
+    --red-bg: #FEE2E2; --red-tx: #991B1B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 13.5px;
+  }
+
+  /* APP TOP BAR */
+  .topbar {
+    background: var(--navy); color: #fff; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+  .topbar .sub { font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .btn {
+    border: none; border-radius: 6px; padding: 7px 13px; font-size: 12.5px;
+    font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary { background: #0284C7; color: #fff; }
+  .btn-success { background: #15803D; color: #fff; }
+  .btn-danger  { background: #B91C1C; color: #fff; }
+  .btn-amber   { background: #D97706; color: #fff; }
+  .btn-light   { background: #E2E8F0; color: #0F172A; }
+  .btn-sm      { padding: 4px 9px; font-size: 11.5px; }
+
+  /* NAV TABS */
+  .tabs {
+    background: #fff; border-bottom: 1px solid var(--border);
+    display: flex; gap: 4px; padding: 8px 20px 0; overflow-x: auto;
+    position: sticky; top: 58px; z-index: 90;
+  }
+  .tab-btn {
+    background: transparent; border: none; border-bottom: 3px solid transparent;
+    padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--muted);
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--red-doc); background: #F8FAFC; }
+  .tab-badge {
+    display: inline-block; background: #E2E8F0; color: #1E293B;
+    font-size: 10.5px; padding: 1px 6px; border-radius: 10px; margin-left: 5px;
+  }
+  .tab-btn.active .tab-badge { background: var(--red-doc); color: #fff; }
+
+  /* MAIN WORKSPACE */
+  .container { max-width: 1320px; margin: 18px auto; padding: 0 18px 50px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card h2 {
+    margin: 0 0 12px; font-size: 15px; color: var(--navy);
+    border-bottom: 2px solid #E2E8F0; padding-bottom: 7px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; padding: 7px 10px; border: 1px solid #CBD5E1; border-radius: 5px;
+    font-family: inherit; font-size: 12.5px; background: #FFFBEB; color: #0F172A;
+  }
+  textarea { resize: vertical; min-height: 60px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #0284C7; background: #fff; }
+
+  /* DROPZONE */
+  .dropzone {
+    border: 2px dashed #0284C7; border-radius: 10px; padding: 26px 18px;
+    text-align: center; background: #F0F9FF; cursor: pointer; transition: 0.2s;
+  }
+  .dropzone:hover, .dropzone.dragover { background: #E0F2FE; border-color: var(--navy); }
+  .dropzone strong { font-size: 15px; color: var(--navy); display: block; margin-bottom: 6px; }
+
+  /* KPI STRIP */
+  .kpi {
+    background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--navy);
+    border-radius: 6px; padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi .k-val { font-size: 20px; font-weight: 700; color: var(--navy); margin: 3px 0; }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); }
+
+  /* EDITOR TABLES */
+  .tbl-wrap { overflow-x: auto; }
+  table.ed-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.ed-tbl th {
+    background: var(--navy); color: #fff; padding: 8px 7px; text-align: left;
+    border: 1px solid #334155; font-weight: 600; white-space: nowrap;
+  }
+  table.ed-tbl td { border: 1px solid var(--border); padding: 5px 6px; vertical-align: top; }
+  table.ed-tbl tr:nth-child(even) td { background: #F8FAFC; }
+  table.ed-tbl input, table.ed-tbl select, table.ed-tbl textarea {
+    font-size: 11.5px; padding: 4px 6px; background: #FFFBEB;
+  }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-baik   { background: var(--green-bg); color: var(--green-tx); }
+  .b-sedang { background: var(--amber-bg); color: var(--amber-tx); }
+  .b-kurang { background: var(--red-bg); color: var(--red-tx); }
+  .b-prio   { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+  .log-box {
+    background: #0F172A; color: #E2E8F0; font-family: Consolas, monospace;
+    font-size: 11.5px; padding: 10px 12px; border-radius: 6px; max-height: 150px;
+    overflow-y: auto; line-height: 1.45;
+  }
+  .opt-check {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 12.5px; cursor: pointer;
+  }
+  .opt-check input { width: auto; cursor: pointer; }
+
+  /* ========================================================================= */
+  /* DOCUMENT PREVIEW (EXACT CLASSIC DINAS RKJM STYLE: TAHOMA + #C00000)       */
+  /* ========================================================================= */
+  .preview-toolbar {
+    background: #1E293B; color: #fff; padding: 10px 16px; border-radius: 8px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: space-between;
+  }
+  .doc-sheet {
+    background: #fff; color: #000; font-family: Tahoma, Arial, sans-serif;
+    font-size: 11pt; line-height: 1.5; max-width: 210mm; margin: 0 auto;
+    padding: 22mm 22mm 22mm 28mm; box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+  }
+  .doc-sheet.paper-f4 { max-width: 215mm; }
+  .doc-page-break {
+    border-top: 2px dashed #94A3B8; margin: 28px -22mm 28px -28mm;
+    position: relative; height: 1px;
+  }
+  .doc-page-break::after {
+    content: "— BATAS HALAMAN —"; position: absolute; top: -9px; left: 50%;
+    transform: translateX(-50%); background: #fff; padding: 0 10px;
+    font-size: 9px; color: #64748B; font-family: sans-serif;
+  }
+
+  /* Cover Style */
+  .doc-cover { text-align: center; padding: 10mm 0; }
+  .doc-cover img.logo-pemda { height: 105px; object-fit: contain; margin-bottom: 16px; }
+  .doc-cover img.logo-sek   { height: 145px; object-fit: contain; margin: 18px 0 24px; }
+  .doc-cover .cov-title {
+    font-family: 'Arial Narrow', Impact, Tahoma, sans-serif; font-weight: 700;
+    font-size: 24pt; line-height: 1.25; margin: 4px 0; color: #000;
+  }
+  .doc-cover .cov-school {
+    font-family: 'Arial Narrow', Impact, Tahoma, sans-serif; font-weight: 700;
+    font-size: 28pt; line-height: 1.2; margin: 12px 0 6px; color: #000;
+  }
+  .doc-cover .cov-inst {
+    font-family: Tahoma, sans-serif; font-weight: 700; font-size: 13pt;
+    line-height: 1.4; margin-top: 22px; color: #000;
+  }
+
+  /* Headings & Body inside Doc */
+  .doc-bab {
+    text-align: center; font-weight: 700; font-size: 12pt; margin: 0 0 14px;
+    line-height: 1.45; color: #000;
+  }
+  .doc-h2 { font-weight: 700; font-size: 11pt; margin: 14px 0 5px; color: #000; }
+  .doc-h3 { font-weight: 700; font-size: 10.5pt; margin: 10px 0 4px; color: #000; }
+  .doc-p  { text-align: justify; text-indent: 1.25cm; margin: 0 0 6px; }
+  .doc-p-noindent { text-align: justify; margin: 0 0 6px; }
+  .doc-ol { margin: 2px 0 8px 22px; padding: 0; text-align: justify; }
+  .doc-ol li { margin-bottom: 3px; }
+  .doc-visi { text-align: center; font-weight: 700; margin: 10px 0; }
+  .doc-visi .v1 { font-size: 13pt; }
+  .doc-visi .v2 { font-size: 11pt; }
+
+  /* TOC */
+  .doc-toc { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 8px; }
+  .doc-toc td { padding: 2.5px 2px; vertical-align: bottom; }
+  .doc-toc .toc-l1 { font-weight: 700; padding-top: 6px; }
+  .doc-toc .toc-l2 { padding-left: 20px; }
+  .doc-toc .toc-pg { text-align: right; white-space: nowrap; width: 45px; }
+
+  /* Classic Official RKJM Tables (#C00000 header + #E2E8F0 subheader) */
+  table.doc-tbl {
+    width: 100%; border-collapse: collapse; margin: 6px 0 12px;
+    font-family: Tahoma, Arial, sans-serif; font-size: 8.3pt; line-height: 1.3;
+  }
+  table.doc-tbl th {
+    background: #C00000 !important; color: #FFFFFF !important; font-weight: 700;
+    text-align: center; padding: 5px 5px; border: 1px solid #000;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.doc-tbl td {
+    padding: 4px 5px; border: 1px solid #000; vertical-align: top; color: #000;
+  }
+  table.doc-tbl tr.grp td {
+    background: #E2E8F0 !important; font-weight: 700;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.doc-tbl tr.prio-row td {
+    background: #FFF7ED !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.doc-tbl td.c { text-align: center; vertical-align: middle; }
+  .tag-pbd {
+    display: inline-block; font-size: 7.5pt; font-weight: 700;
+    padding: 1px 4px; border: 1px solid #991B1B; color: #991B1B; background: #FEE2E2;
+    margin-bottom: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .tag-all {
+    display: inline-block; font-size: 7.5pt; font-weight: 700;
+    padding: 1px 4px; border: 1px solid #1E40AF; color: #1E40AF; background: #DBEAFE;
+    margin-bottom: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Dynamic Bagan Bab VI (Classic Official Style) */
+  .bagan-wrap { border: 1.5px solid #000; padding: 10px; background: #fff; font-size: 8pt; line-height: 1.3; }
+  .bagan-hdr {
+    background: #C00000 !important; color: #fff !important; text-align: center;
+    padding: 8px; font-weight: 700; border: 1px solid #000;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bagan-arrow { text-align: center; font-size: 13pt; font-weight: 700; line-height: 1.1; margin: 2px 0; }
+  .bagan-box { border: 1px solid #000; margin-bottom: 4px; }
+  .bagan-box-h {
+    background: #E2E8F0 !important; font-weight: 700; text-align: center; padding: 4px;
+    border-bottom: 1px solid #000; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bagan-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
+  .bagan-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .bagan-mini { border: 1px solid #555; padding: 5px; background: #F8FAFC; }
+  .bagan-card { border: 1px solid #000; }
+  .bagan-card-h {
+    background: #C00000 !important; color: #fff !important; font-weight: 700;
+    text-align: center; padding: 4px; font-size: 7.8pt;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bagan-card-sub {
+    background: #E2E8F0 !important; font-weight: 700; text-align: center; padding: 3px;
+    font-size: 7.2pt; border-top: 1px solid #000; border-bottom: 1px solid #000;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bagan-card-b { padding: 5px 7px; font-size: 7.4pt; }
+  .bagan-card-b ul { margin: 0; padding-left: 14px; }
+  .bagan-card-b li { margin-bottom: 2px; }
+
+  /* Signature */
+  .doc-sig-wrap { width: 100%; margin-top: 22px; display: flex; justify-content: flex-end; }
+  .doc-sig-box { width: 260px; text-align: left; font-size: 11pt; line-height: 1.4; }
+  .doc-sig-box img { height: 68px; display: block; margin: 4px 0; object-fit: contain; }
+
+  /* PRINT RULES — CLEAN A4 / F4 WITHOUT BROWSER HEADERS OR FOOTERS */
+  @page { size: A4 portrait; margin: 20mm 20mm 20mm 25mm; }
+  @media print {
+    body { background: #fff !important; }
+    .topbar, .tabs, .preview-toolbar, #tab-impor, #tab-identitas, #tab-laporan, #tab-prioritas, #tab-keseluruhan, .no-print {
+      display: none !important;
+    }
+    .container { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    #tab-preview { display: block !important; }
+    .doc-sheet {
+      max-width: none !important; margin: 0 !important; padding: 0 !important;
+      box-shadow: none !important;
+    }
+    .doc-page-break {
+      border: none !important; margin: 0 !important; height: 0 !important;
+      page-break-before: always; break-before: page;
+    }
+    .doc-page-break::after { display: none !important; }
+    table.doc-tbl thead { display: table-header-group; }
+    table.doc-tbl tr { page-break-inside: avoid; break-inside: avoid; }
+    .bagan-wrap, .doc-sig-wrap { page-break-inside: avoid; break-inside: avoid; }
+  }
+</style>
+<style id="dynamicPageStyle"></style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>Templat RKJM Dinamis — Impor Otomatis Rapor Pendidikan</h1>
+    <div class="sub">Kurikulum Merdeka • Pembelajaran Mendalam (Deep Learning) • Rekomendasi Prioritas &amp; Keseluruhan (100% Offline)</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-amber" onclick="loadSampleData()">Reset Data Rapor 2026</button>
+    <button class="btn btn-light" onclick="exportProjectJSON()">Simpan JSON</button>
+    <button class="btn btn-light" onclick="document.getElementById('jsonFile').click()">Muat JSON</button>
+    <input type="file" id="jsonFile" accept=".json" style="display:none" onchange="importProjectJSON(event)">
+    <button class="btn btn-primary" onclick="switchTab('preview')">Pratinjau RKJM</button>
+    <button class="btn btn-success" onclick="exportToWord()">Unduh Word (.doc)</button>
+    <button class="btn btn-danger" onclick="printRKJM()">Cetak / PDF</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="impor" onclick="switchTab('impor')">1. Impor Rapor Pendidikan</button>
+  <button class="tab-btn" data-tab="identitas" onclick="switchTab('identitas')">2. Identitas &amp; Templat Sekolah</button>
+  <button class="tab-btn" data-tab="laporan" onclick="switchTab('laporan')">3. Laporan Rapor <span class="tab-badge" id="bdg-lap">0</span></button>
+  <button class="tab-btn" data-tab="prioritas" onclick="switchTab('prioritas')">4. Rekon Prioritas (2.2) <span class="tab-badge" id="bdg-prio">0</span></button>
+  <button class="tab-btn" data-tab="keseluruhan" onclick="switchTab('keseluruhan')">5. Rekon Keseluruhan (2.1) <span class="tab-badge" id="bdg-all">0</span></button>
+  <button class="tab-btn" data-tab="preview" onclick="switchTab('preview')">6. Pratinjau &amp; Cetak RKJM Utuh</button>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: IMPOR RAPOR PENDIDIKAN ==================== -->
+  <div id="tab-impor" class="panel active">
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="kpi"><div class="k-lbl">Indikator Rapor Terbaca</div><div class="k-val" id="kpi-lap">0</div><div class="k-sub" id="kpi-avg">Rata-rata: -</div></div>
+      <div class="kpi" style="border-left-color:#B91C1C"><div class="k-lbl">Rekon Prioritas (2.2)</div><div class="k-val" id="kpi-prio">0</div><div class="k-sub">Otomatis masuk Bab V &amp; VI</div></div>
+      <div class="kpi" style="border-left-color:#0284C7"><div class="k-lbl">Rekon Keseluruhan (2.1)</div><div class="k-val" id="kpi-all">0</div><div class="k-sub">Terpetakan ke 9 Komponen</div></div>
+      <div class="kpi" style="border-left-color:#15803D"><div class="k-lbl">Status Sinkronisasi RKJM</div><div class="k-val" style="font-size:15px;color:#15803D" id="kpi-sync">Siap Cetak</div><div class="k-sub">Semua poin RKJM terhubung</div></div>
+    </div>
+
+    <div class="card">
+      <h2>A. Impor Langsung File Excel Rapor Pendidikan (.xlsx) — 100% Offline</h2>
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('xlsxInput').click()">
+        <strong>Klik atau Seret File Excel Rapor Pendidikan (.xlsx) ke Sini</strong>
+        <span style="color:#475569;font-size:12.5px">
+          Mendukung langsung unduhan resmi dari <b>raporpendidikan.kemdikbud.go.id</b> (otomatis mendeteksi sheet <i>1. Laporan Rapor</i>, <i>2.1 Rekomendasi Keseluruhan</i>, dan <i>2.2 Rekomendasi Prioritas</i>) maupun file <i>Templat Instrumen RKJM Excel</i>.
+        </span>
+        <input type="file" id="xlsxInput" accept=".xlsx" style="display:none" onchange="handleXlsxUpload(event)">
+      </div>
+      <div style="margin-top:12px">
+        <label>Log Pembacaan &amp; Sinkronisasi Otomatis:</label>
+        <div class="log-box" id="importLog">Siap menerima file Excel (.xlsx) Rapor Pendidikan. Data awal SD Negeri Ciptagumati — NPSN 20207517 (Data Resmi Rapor Pendidikan 2026 — 25 Nov 2026: 21 Indikator, 12 Rekon Prioritas 2.2, & Ringkasan 120 Rekon 2.1) sudah dimuat agar dapat langsung dipratinjau.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>B. Pengaturan Integrasi Otomatis ke Poin-Poin RKJM</h2>
+      <div class="grid-2">
+        <label class="opt-check"><input type="checkbox" id="opt-bab3" checked onchange="renderAll()"> Perbarui otomatis <b>Bab III (Profil Sekolah)</b> — narasi capaian &amp; tabel 10 indikator Rapor Pendidikan</label>
+        <label class="opt-check"><input type="checkbox" id="opt-bab4" checked onchange="renderAll()"> Perbarui otomatis <b>Bab IV (Harapan Sekolah)</b> — target capaian 4 tahun berbasis baseline Rapor</label>
+        <label class="opt-check"><input type="checkbox" id="opt-swot" checked onchange="renderAll()"> Perbarui otomatis <b>Bab V (Kekuatan, Kelemahan, IFAS/EFAS &amp; SWOT)</b> dari hasil Rapor Pendidikan</label>
+        <label class="opt-check"><input type="checkbox" id="opt-prio" checked onchange="renderAll()"> Masukkan <b>Tabel Rekomendasi Prioritas (2.2)</b> di Bab V &amp; tandai <b>[PRIORITAS PBD]</b> di Bab VI</label>
+        <label class="opt-check"><input type="checkbox" id="opt-all" checked onchange="renderAll()"> Masukkan <b>Tabel Rekomendasi Keseluruhan (2.1)</b> di Bab V &amp; petakan ke Matriks 4 Tahun + Bab VI</label>
+        <label class="opt-check"><input type="checkbox" id="opt-bagan" checked onchange="renderAll()"> Tampilkan fokus prioritas Rapor Pendidikan di <b>Bagan Program Strategis (Bab VI)</b></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>C. Alternatif Cepat: Tempel Langsung (Copy–Paste) dari Excel Rapor Pendidikan</h2>
+      <div class="grid-3">
+        <div>
+          <label>Tempel Sheet "1. Laporan Rapor" (Tab-Separated):</label>
+          <textarea id="pasteLap" placeholder="Salin baris dari Excel (Kode | Indikator | Label | Skor Kini | Skor Lalu) lalu tempel di sini..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:6px" onclick="parsePasted('lap')">Proses Laporan Rapor</button>
+        </div>
+        <div>
+          <label>Tempel Sheet "2.2 Rekomendasi Prioritas":</label>
+          <textarea id="pastePrio" placeholder="Salin baris dari Excel (Identifikasi | Akar Masalah | Kegiatan Benahi | Inspirasi | ARKAS) lalu tempel di sini..."></textarea>
+          <button class="btn btn-danger btn-sm" style="margin-top:6px" onclick="parsePasted('prio')">Proses Rekon Prioritas</button>
+        </div>
+        <div>
+          <label>Tempel Sheet "2.1 Rekomendasi Keseluruhan":</label>
+          <textarea id="pasteAll" placeholder="Salin baris dari Excel (Identifikasi | Akar Masalah | Kegiatan Benahi | Inspirasi | ARKAS) lalu tempel di sini..."></textarea>
+          <button class="btn btn-success btn-sm" style="margin-top:6px" onclick="parsePasted('all')">Proses Rekon Keseluruhan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: IDENTITAS & TEMPLAT SEKOLAH ==================== -->
+  <div id="tab-identitas" class="panel">
+    <div class="card">
+      <h2>Identitas Satuan Pendidikan (Otomatis Mengubah Sampul, Kata Pengantar, Bab I–VII &amp; Pengesahan)</h2>
+      <div class="grid-3">
+        <div><label>Nama Sekolah</label><input type="text" id="f-nama" oninput="syncMeta()"></div>
+        <div><label>NPSN</label><input type="text" id="f-npsn" oninput="syncMeta()"></div>
+        <div><label>Periode RKJM</label><input type="text" id="f-periode" oninput="syncMeta()"></div>
+        <div><label>Tahun Penyusunan</label><input type="text" id="f-tahun" oninput="syncMeta()"></div>
+        <div><label>Tahun Berdiri</label><input type="text" id="f-berdiri" oninput="syncMeta()"></div>
+        <div><label>Status Akreditasi</label><input type="text" id="f-akred" oninput="syncMeta()"></div>
+        <div><label>Alamat Lengkap</label><input type="text" id="f-alamat" oninput="syncMeta()"></div>
+        <div><label>Desa</label><input type="text" id="f-desa" oninput="syncMeta()"></div>
+        <div><label>Kecamatan</label><input type="text" id="f-kec" oninput="syncMeta()"></div>
+        <div><label>Kabupaten / Kota</label><input type="text" id="f-kab" oninput="syncMeta()"></div>
+        <div><label>Nama Kepala Sekolah</label><input type="text" id="f-kepsek" oninput="syncMeta()"></div>
+        <div><label>NIP Kepala Sekolah</label><input type="text" id="f-nip" oninput="syncMeta()"></div>
+        <div><label>Tanggal Penetapan</label><input type="text" id="f-tgl" oninput="syncMeta()"></div>
+        <div><label>Persentase Guru S1 (%)</label><input type="number" id="f-s1" oninput="syncMeta()"></div>
+        <div><label>Persentase Guru Tersertifikasi (%)</label><input type="number" id="f-serdik" oninput="syncMeta()"></div>
+        <div><label>Jumlah Chromebook / Laptop Murid</label><input type="number" id="f-chrome" oninput="syncMeta()"></div>
+        <div><label>Visi Singkat (Akronim/Slogan)</label><input type="text" id="f-visi-short" oninput="syncMeta()"></div>
+        <div><label>Kepanjangan Visi</label><input type="text" id="f-visi-long" oninput="syncMeta()"></div>
+      </div>
+      <div style="margin-top:14px" class="grid-3">
+        <div>
+          <label>Ganti Logo Pemerintah Daerah (Opsional)</label>
+          <input type="file" accept="image/*" onchange="uploadImg(event,'logoPemda')">
+        </div>
+        <div>
+          <label>Ganti Logo Sekolah (Opsional)</label>
+          <input type="file" accept="image/*" onchange="uploadImg(event,'logoSekolah')">
+        </div>
+        <div>
+          <label>Ganti Tanda Tangan Kepala Sekolah (Opsional)</label>
+          <input type="file" accept="image/*" onchange="uploadImg(event,'ttdKepsek')">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: LAPORAN RAPOR ==================== -->
+  <div id="tab-laporan" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;border:none;padding:0">Data Indikator Laporan Rapor Pendidikan (Sheet 1)</h2>
+        <button class="btn btn-primary btn-sm" onclick="addRow('lap')">+ Tambah Indikator</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ed-tbl">
+          <thead>
+            <tr>
+              <th style="width:65px">Kode</th>
+              <th>Nama Indikator</th>
+              <th style="width:85px">Skor Kini</th>
+              <th style="width:85px">Skor Lalu</th>
+              <th style="width:70px">Delta</th>
+              <th style="width:95px">Label</th>
+              <th style="width:200px">Komponen RKJM (Auto)</th>
+              <th style="width:55px">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-lap"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: REKON PRIORITAS (2.2) ==================== -->
+  <div id="tab-prioritas" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;border:none;padding:0">Rekomendasi Prioritas Rapor Pendidikan (Sheet 2.2)</h2>
+        <button class="btn btn-danger btn-sm" onclick="addRow('prio')">+ Tambah Rekon Prioritas</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ed-tbl">
+          <thead>
+            <tr>
+              <th style="width:65px">Kode</th>
+              <th style="width:170px">Identifikasi Masalah</th>
+              <th style="width:170px">Akar Masalah</th>
+              <th>Kegiatan Benahi</th>
+              <th>Inspirasi Kegiatan Benahi</th>
+              <th style="width:175px">Pemetaan Komponen RKJM</th>
+              <th style="width:80px">ARKAS</th>
+              <th style="width:55px">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-prio"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: REKON KESELURUHAN (2.1) ==================== -->
+  <div id="tab-keseluruhan" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;border:none;padding:0">Rekomendasi Keseluruhan Rapor Pendidikan (Sheet 2.1)</h2>
+        <button class="btn btn-success btn-sm" onclick="addRow('all')">+ Tambah Rekon Keseluruhan</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ed-tbl">
+          <thead>
+            <tr>
+              <th style="width:65px">Kode</th>
+              <th style="width:170px">Identifikasi</th>
+              <th style="width:170px">Akar Masalah</th>
+              <th>Kegiatan Benahi</th>
+              <th>Inspirasi Kegiatan Benahi</th>
+              <th style="width:175px">Pemetaan Komponen RKJM</th>
+              <th style="width:80px">ARKAS</th>
+              <th style="width:55px">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-all"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 6: PRATINJAU & CETAK RKJM ==================== -->
+  <div id="tab-preview" class="panel">
+    <div class="preview-toolbar no-print">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <b>Pratinjau Dokumen RKJM Utuh (Hasil Integrasi Otomatis)</b>
+        <span style="font-size:12px;color:#CBD5E1">Ukuran Kertas:</span>
+        <select id="paperSelect" style="width:auto;background:#fff;color:#000;padding:4px 8px" onchange="applyPaperSize()">
+          <option value="A4">A4 Portrait (210 × 297 mm)</option>
+          <option value="F4">F4 / Folio Portrait (215 × 330 mm)</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-success btn-sm" onclick="exportToWord()">Unduh File Word (.doc)</button>
+        <button class="btn btn-danger btn-sm" onclick="printRKJM()">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+    <div class="doc-sheet" id="rkjmPreview"></div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================================
+// EMBEDDED OFFICIAL ASSETS (BASE64) — 100% OFFLINE
+// ============================================================================
+const ASSETS = {
+  logoPemda: "data:image/png;base64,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",
+  logoSekolah: "",
+  ttdKepsek: ""
+};
+
+const KOMPONEN_LIST = [
+  "1. Kurikulum dan Pembelajaran",
+  "2. Administrasi dan Manajemen Sekolah",
+  "3. Organisasi dan Kelembagaan",
+  "4. Sarana dan Prasarana",
+  "5. Ketenagaan",
+  "6. Pembiayaan dan Pendanaan",
+  "7. Peserta Didik",
+  "8. Peran Serta Masyarakat",
+  "9. Lingkungan dan Budaya Sekolah"
+];
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+let state = {
+  meta: {
+    nama: "SD NEGERI CIPTAGUMATI",
+    npsn: "20207517",
+    periode: "2026 - 2029",
+    tahun: "2026",
+    berdiri: "[Isi Tahun Berdiri]",
+    akred: "[Isi Akreditasi]",
+    alamat: "[Isi Alamat Lengkap SDN Ciptagumati]",
+    desa: "Ciptagumati",
+    kec: "Cikalongwetan",
+    kab: "Kabupaten Bandung Barat",
+    kepsek: "Tini Rukmini, S.Pd.",
+    nip: "[Isi NIP Kepala Sekolah]",
+    tgl: "Desember 2026",
+    s1: 90,
+    serdik: 85,
+    chrome: 4,
+    visiShort: "[Isi Visi Sekolah]",
+    visiLong: "[Isi Penjabaran Visi SD Negeri Ciptagumati]"
+  },
+  laporan: [],
+  prioritas: [],
+  keseluruhan: []
+};
+
+// ============================================================================
+// SMART MAPPING: RAPOR PENDIDIKAN CODE/TEXT -> KOMPONEN RKJM & SNP
+// ============================================================================
+function inferKomponen(kode, text) {
+  const k = (kode || "").toUpperCase().trim();
+  const t = (text || "").toLowerCase();
+  if (/^A\.1|^A\.2|^A\.3|^D\.1\b/.test(k) || t.includes("literasi") || t.includes("numerasi") || t.includes("karakter") || t.includes("kualitas pembelajaran")) return KOMPONEN_LIST[0];
+  if (/^D\.3/.test(k) || t.includes("kepemimpinan instruksional") || t.includes("administrasi") || t.includes("perencanaan")) return KOMPONEN_LIST[1];
+  if (/^E\.5/.test(k) || t.includes("kebijakan") || t.includes("tata tertib") || t.includes("organisasi")) return KOMPONEN_LIST[2];
+  if (/^D\.6/.test(k) || t.includes("sarana") || t.includes("prasarana") || t.includes("toilet") || t.includes("perpustakaan") || t.includes("chromebook") || t.includes("tik ")) return KOMPONEN_LIST[3];
+  if (/^C\.|^D\.2/.test(k) || t.includes("pelatihan") || t.includes("refleksi") || t.includes("ptk") || t.includes("guru") || t.includes("kombel")) return KOMPONEN_LIST[4];
+  if (/^E\.2|^E\.3/.test(k) || t.includes("sumber daya") || t.includes("anggaran") || t.includes("arkas") || t.includes("bosp") || t.includes("biaya")) return KOMPONEN_LIST[5];
+  if (/^D\.10/.test(k) || t.includes("inklusiv") || t.includes("murid") || t.includes("peserta didik") || t.includes("spmb") || t.includes("tka")) return KOMPONEN_LIST[6];
+  if (/^E\.1/.test(k) || t.includes("partisipasi") || t.includes("orang tua") || t.includes("komite") || t.includes("masyarakat")) return KOMPONEN_LIST[7];
+  if (/^D\.4|^D\.8/.test(k) || t.includes("keamanan") || t.includes("kebinekaan") || t.includes("perundungan") || t.includes("kekerasan") || t.includes("lingkungan")) return KOMPONEN_LIST[8];
+  return KOMPONEN_LIST[0];
+}
+
+function inferSNP(kode, komp) {
+  const k = (kode || "").toUpperCase().trim();
+  if (/^A\./.test(k)) return "SKL";
+  if (/^C\./.test(k)) return "Standar PTK";
+  if (/^D\.1|^D\.2|^D\.10/.test(k)) return "Standar Proses";
+  if (/^D\.3|^D\.4|^D\.6|^D\.8|^E\.1|^E\.5/.test(k)) return "Standar Pengelolaan";
+  if (/^E\.2|^E\.3/.test(k)) return "Standar Pembiayaan";
+  if ((komp || "").startsWith("4.")) return "Standar Sarpras";
+  if ((komp || "").startsWith("5.")) return "Standar PTK";
+  if ((komp || "").startsWith("6.")) return "Standar Pembiayaan";
+  return "Standar Isi & Proses";
+}
+
+function calcLabel(skor, existingLabel) {
+  if (existingLabel && /baik|sedang|kurang/i.test(existingLabel)) {
+    if (/baik/i.test(existingLabel)) return "Baik";
+    if (/sedang/i.test(existingLabel)) return "Sedang";
+    return "Kurang";
+  }
+  const n = parseFloat(skor);
+  if (isNaN(n)) return "Sedang";
+  if (n >= 70) return "Baik";
+  if (n >= 50) return "Sedang";
+  return "Kurang";
+}
+
+function fmtNum(v) {
+  const n = parseFloat(v);
+  return isNaN(n) ? "-" : n.toFixed(1).replace(".", ",");
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function logMsg(msg) {
+  const box = document.getElementById("importLog");
+  const now = new Date().toLocaleTimeString("id-ID");
+  box.innerHTML += `\n[${now}] ${esc(msg)}`;
+  box.scrollTop = box.scrollHeight;
+}
+
+// ============================================================================
+// 100% PURE-JS OFFLINE XLSX PARSER (ZIP + DEFLATESTREAM + XML)
+// ============================================================================
+async function inflateRaw(u8) {
+  const ds = new DecompressionStream("deflate-raw");
+  const writer = ds.writable.getWriter();
+  writer.write(u8);
+  writer.close();
+  const chunks = [];
+  const reader = ds.readable.getReader();
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+  }
+  const total = chunks.reduce((a, b) => a + b.length, 0);
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.length; }
+  return out;
+}
+
+async function unzipEntries(arrayBuffer) {
+  const u8 = new Uint8Array(arrayBuffer);
+  const dv = new DataView(arrayBuffer);
+  // Find End of Central Directory (0x06054b50)
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("Format file bukan ZIP/XLSX yang valid.");
+
+  const cdCount = dv.getUint16(eocd + 10, true);
+  let cdOffset = dv.getUint32(eocd + 16, true);
+  const dec = new TextDecoder("utf-8");
+  const files = {};
+
+  for (let i = 0; i < cdCount; i++) {
+    if (dv.getUint32(cdOffset, true) !== 0x02014b50) break;
+    const method = dv.getUint16(cdOffset + 10, true);
+    const compSize = dv.getUint32(cdOffset + 20, true);
+    const nameLen = dv.getUint16(cdOffset + 28, true);
+    const extraLen = dv.getUint16(cdOffset + 30, true);
+    const commLen = dv.getUint16(cdOffset + 32, true);
+    const localOff = dv.getUint32(cdOffset + 42, true);
+    const name = dec.decode(u8.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+    cdOffset += 46 + nameLen + extraLen + commLen;
+
+    // Only extract needed XML files
+    if (!name.endsWith(".xml") && !name.endsWith(".rels")) continue;
+    const lNameLen = dv.getUint16(localOff + 26, true);
+    const lExtraLen = dv.getUint16(localOff + 28, true);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const slice = u8.subarray(dataStart, dataStart + compSize);
+    let rawBytes;
+    if (method === 0) rawBytes = slice;
+    else if (method === 8) rawBytes = await inflateRaw(slice);
+    else continue;
+    files[name] = dec.decode(rawBytes);
+  }
+  return files;
+}
+
+function colRefToIndex(ref) {
+  const m = /^([A-Z]+)/.exec(ref || "");
+  if (!m) return 0;
+  let idx = 0;
+  for (let i = 0; i < m[1].length; i++) idx = idx * 26 + (m[1].charCodeAt(i) - 64);
+  return idx - 1;
+}
+
+async function parseXlsxWorkbook(arrayBuffer) {
+  const files = await unzipEntries(arrayBuffer);
+  const parser = new DOMParser();
+
+  // Shared strings
+  const sst = [];
+  if (files["xl/sharedStrings.xml"]) {
+    const docSS = parser.parseFromString(files["xl/sharedStrings.xml"], "application/xml");
+    const sis = docSS.getElementsByTagName("si");
+    for (let i = 0; i < sis.length; i++) {
+      const ts = sis[i].getElementsByTagName("t");
+      let txt = "";
+      for (let j = 0; j < ts.length; j++) txt += ts[j].textContent || "";
+      sst.push(txt);
+    }
+  }
+
+  // Relationships
+  const relMap = {};
+  if (files["xl/_rels/workbook.xml.rels"]) {
+    const docRel = parser.parseFromString(files["xl/_rels/workbook.xml.rels"], "application/xml");
+    const rels = docRel.getElementsByTagName("Relationship");
+    for (let i = 0; i < rels.length; i++) {
+      const id = rels[i].getAttribute("Id");
+      let tgt = rels[i].getAttribute("Target") || "";
+      if (tgt.startsWith("/")) tgt = tgt.slice(1);
+      else if (!tgt.startsWith("xl/")) tgt = "xl/" + tgt;
+      relMap[id] = tgt;
+    }
+  }
+
+  // Sheets list
+  const sheets = {};
+  const docWb = parser.parseFromString(files["xl/workbook.xml"], "application/xml");
+  const shNodes = docWb.getElementsByTagName("sheet");
+  for (let i = 0; i < shNodes.length; i++) {
+    const name = shNodes[i].getAttribute("name");
+    const rId = shNodes[i].getAttribute("r:id") || shNodes[i].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+    const path = relMap[rId];
+    if (!path || !files[path]) continue;
+
+    const docSh = parser.parseFromString(files[path], "application/xml");
+    const rowNodes = docSh.getElementsByTagName("row");
+    const rows = [];
+    for (let r = 0; r < rowNodes.length; r++) {
+      const cells = rowNodes[r].getElementsByTagName("c");
+      const rowArr = [];
+      for (let c = 0; c < cells.length; c++) {
+        const ref = cells[c].getAttribute("r");
+        const ci = colRefToIndex(ref);
+        const type = cells[c].getAttribute("t");
+        let val = "";
+        if (type === "inlineStr") {
+          const ts = cells[c].getElementsByTagName("t");
+          for (let k = 0; k < ts.length; k++) val += ts[k].textContent || "";
+        } else {
+          const vNode = cells[c].getElementsByTagName("v")[0];
+          const raw = vNode ? vNode.textContent : "";
+          if (type === "s") val = sst[parseInt(raw, 10)] || "";
+          else val = raw;
+        }
+        rowArr[ci] = (val || "").trim();
+      }
+      if (rowArr.some(x => x && x.trim() !== "")) rows.push(rowArr);
+    }
+    sheets[name] = rows;
+  }
+  return sheets;
+}
+
+// ============================================================================
+// INTELLIGENT RAPOR PENDIDIKAN SHEET EXTRACTOR
+// ============================================================================
+function findHeaderRow(rows, keywords) {
+  for (let i = 0; i < Math.min(rows.length, 20); i++) {
+    const joined = (rows[i] || []).map(x => (x || "").toLowerCase()).join(" | ");
+    let hits = 0;
+    for (const kw of keywords) if (joined.includes(kw)) hits++;
+    if (hits >= 2) return i;
+  }
+  return -1;
+}
+
+function findColIdx(headerRow, patterns) {
+  for (let i = 0; i < headerRow.length; i++) {
+    const h = (headerRow[i] || "").toLowerCase().replace(/\s+/g, " ");
+    for (const p of patterns) if (h.includes(p)) return i;
+  }
+  return -1;
+}
+
+function parseNumberSafe(v) {
+  if (v === undefined || v === null || v === "") return NaN;
+  const cleaned = String(v).replace(",", ".").replace(/[^0-9.\-]/g, "");
+  return parseFloat(cleaned);
+}
+
+function extractLaporanFromRows(rows) {
+  const hIdx = findHeaderRow(rows, ["indikator", "skor", "capaian", "kode"]);
+  const start = hIdx >= 0 ? hIdx + 1 : 0;
+  const hdr = hIdx >= 0 ? rows[hIdx] : [];
+  let cKode = findColIdx(hdr, ["kode", "no. indikator", "nomor"]);
+  let cNama = findColIdx(hdr, ["indikator"]);
+  let cLabel = findColIdx(hdr, ["label", "kategori", "capaian"]);
+  let cKini = findColIdx(hdr, ["tahun berjalan", "2026", "2025", "2024", "nilai", "skor"]);
+  let cLalu = findColIdx(hdr, ["tahun lalu", "sebelum", "2023"]);
+
+  // Refine if cKini and cLalu hit same or generic column
+  if (hIdx >= 0) {
+    const skorCols = [];
+    hdr.forEach((h, idx) => {
+      const hl = (h || "").toLowerCase();
+      if (hl.includes("skor") || hl.includes("nilai")) skorCols.push(idx);
+    });
+    if (skorCols.length >= 2) {
+      // Check if first is Tahun Lalu (like our template) or Tahun Ini (official Rapor)
+      if ((hdr[skorCols[0]] || "").toLowerCase().includes("lalu")) {
+        cLalu = skorCols[0]; cKini = skorCols[1];
+      } else {
+        cKini = skorCols[0]; cLalu = skorCols[1];
+      }
+    }
+  }
+
+  const out = [];
+  for (let i = start; i < rows.length; i++) {
+    const r = rows[i] || [];
+    let kode = cKode >= 0 ? (r[cKode] || "") : "";
+    let nama = cNama >= 0 ? (r[cNama] || "") : "";
+    // Try regex detection of Rapor code like A.1, D.1, E.2 in first 3 columns
+    if (!/^[A-E]\.\d+$/i.test(kode)) {
+      for (let k = 0; k < Math.min(3, r.length); k++) {
+        const m = /^([A-E]\.\d+(?:\.\d+)?)\b\s*(.*)$/i.exec(r[k] || "");
+        if (m) { kode = m[1].toUpperCase(); if (!nama && m[2]) nama = m[2]; break; }
+      }
+    }
+    if (!kode && !nama) continue;
+    if (/rata-rata|total|jumlah/i.test(nama) || /rata-rata|total/i.test(kode)) continue;
+    // Focus on primary indicators (A.1, D.1, etc.) or keep valid rows with numeric score
+    let skorKini = cKini >= 0 ? parseNumberSafe(r[cKini]) : NaN;
+    let skorLalu = cLalu >= 0 ? parseNumberSafe(r[cLalu]) : NaN;
+    if (isNaN(skorKini)) {
+      // Scan row for first numeric score 0..100
+      for (let k = 1; k < r.length; k++) {
+        const n = parseNumberSafe(r[k]);
+        if (!isNaN(n) && n >= 0 && n <= 100) { skorKini = n; break; }
+      }
+    }
+    if (isNaN(skorKini)) continue;
+    if (isNaN(skorLalu)) skorLalu = skorKini;
+    const rawLbl = cLabel >= 0 ? (r[cLabel] || "") : "";
+    const label = calcLabel(skorKini, rawLbl);
+    const komp = inferKomponen(kode, nama);
+    out.push({
+      kode: kode.toUpperCase() || ("IND-" + (out.length + 1)),
+      nama: nama || kode,
+      skorKini: Number(skorKini.toFixed(1)),
+      skorLalu: Number(skorLalu.toFixed(1)),
+      label,
+      komponen: komp
+    });
+  }
+  return out;
+}
+
+function extractRekomFromRows(rows) {
+  const hIdx = findHeaderRow(rows, ["identifikasi", "akar masalah", "benahi", "inspirasi"]);
+  const start = hIdx >= 0 ? hIdx + 1 : 0;
+  const hdr = hIdx >= 0 ? rows[hIdx] : [];
+  const cIdent = findColIdx(hdr, ["identifikasi", "indikator"]);
+  const cAkar  = findColIdx(hdr, ["akar masalah", "level 1", "sub indikator"]);
+  const cAkar2 = (cAkar >= 0 && hdr[cAkar+1] === "") ? (cAkar + 1) : findColIdx(hdr, ["level 2", "subindikator"]);
+  const cBen   = findColIdx(hdr, ["kegiatan benahi", "rekomendasi"]);
+  const cInsp  = findColIdx(hdr, ["inspirasi", "implementasi", "penjelasan"]);
+  const cArkas = findColIdx(hdr, ["kegiatan arkas", "arkas", "biaya", "anggaran"]);
+
+  const out = [];
+  let lastIdent = "";
+  for (let i = start; i < rows.length; i++) {
+    const r = rows[i] || [];
+    let ident = cIdent >= 0 ? (r[cIdent] || "") : (r[1] || r[0] || "");
+    let akar1 = cAkar >= 0  ? (r[cAkar] || "")  : (r[2] || "");
+    let akar2 = (cAkar2 >= 0 && cAkar2 !== cAkar) ? (r[cAkar2] || "") : "";
+    let akar  = akar2 ? (akar1 + " → " + akar2) : akar1;
+    let ben   = cBen >= 0   ? (r[cBen] || "")   : (r[3] || "");
+    let insp  = cInsp >= 0  ? (r[cInsp] || "")  : (r[4] || "");
+    let arkas = cArkas >= 0 ? (r[cArkas] || "") : (r[5] || "Ya");
+
+    if (!ident && !akar && !ben && !insp) continue;
+    if (/^no$|^identifikasi$|^level 1/i.test(ident) || /^level 1/i.test(akar)) continue;
+    if (ident) lastIdent = ident; else ident = lastIdent;
+    if (!ben && !insp && !akar) continue;
+
+    // Extract code from ident or akar
+    const cm = /\b([A-E]\.\d+(?:\.\d+)?)\b/i.exec(ident + " " + akar);
+    const kode = cm ? cm[1].toUpperCase() : "-";
+    const komp = inferKomponen(kode, ident + " " + akar + " " + ben);
+    const arkasNorm = /tidak|no/i.test(arkas) ? "Tidak" : "Ya";
+    out.push({
+      kode,
+      identifikasi: ident,
+      akar: akar || "-",
+      benahi: ben || insp,
+      inspirasi: insp || ben,
+      komponen: komp,
+      arkas: arkasNorm
+    });
+  }
+  return out;
+}
+
+async function handleXlsxUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  try {
+    logMsg(`Membaca file: ${file.name} (${(file.size/1024).toFixed(1)} KB)...`);
+    const buf = await file.arrayBuffer();
+    const sheets = await parseXlsxWorkbook(buf);
+    const sNames = Object.keys(sheets);
+    logMsg(`Sheet terdeteksi (${sNames.length}): ${sNames.join(", ")}`);
+
+    let foundLap = 0, foundPrio = 0, foundAll = 0;
+
+    for (const sName of sNames) {
+      const low = sName.toLowerCase();
+      const rows = sheets[sName];
+      if (!rows || rows.length === 0) continue;
+
+      if (low.includes("laporan") || low.includes("rapor_pendidikan") || low.includes("input_rapor") || /^2\.\s*laporan/.test(low)) {
+        const parsed = extractLaporanFromRows(rows);
+        if (parsed.length > 0 && foundLap === 0) {
+          state.laporan = parsed;
+          foundLap = parsed.length;
+          logMsg(`✔ Sheet "${sName}" → ${foundLap} indikator Laporan Rapor berhasil diimpor.`);
+        }
+      }
+      if (low.includes("prioritas") || low.includes("2.2")) {
+        const parsed = extractRekomFromRows(rows);
+        if (parsed.length > 0) {
+          state.prioritas = parsed;
+          foundPrio = parsed.length;
+          logMsg(`✔ Sheet "${sName}" → ${foundPrio} baris Rekomendasi Prioritas (2.2) berhasil diimpor.`);
+        }
+      } else if (low.includes("keseluruhan") || low.includes("2.1")) {
+        const parsed = extractRekomFromRows(rows);
+        if (parsed.length > 0) {
+          state.keseluruhan = parsed;
+          foundAll = parsed.length;
+          logMsg(`✔ Sheet "${sName}" → ${foundAll} baris Rekomendasi Keseluruhan (2.1) berhasil diimpor.`);
+        }
+      }
+    }
+
+    // Auto-derive Rekon Prioritas from Laporan if Excel only had Laporan sheet (e.g., our v2 Excel template)
+    if (foundLap > 0 && foundPrio === 0) {
+      const lowInds = state.laporan.filter(x => x.label !== "Baik" || x.skorKini < 70);
+      if (lowInds.length > 0) {
+        state.prioritas = lowInds.slice(0, 6).map(x => ({
+          kode: x.kode,
+          identifikasi: `${x.kode} ${x.nama} (Skor ${fmtNum(x.skorKini)} - ${x.label})`,
+          akar: `Capaian ${x.nama} belum mencapai kategori Baik optimal (target ≥ 80,0)`,
+          benahi: `Penguatan program pembenahan ${x.nama} berbasis Deep Learning dan Komunitas Belajar`,
+          inspirasi: `Pelatihan mandiri Ruang GTK/PMKKA, supervisi klinis, serta penganggaran BOSP berbasis PBD untuk ${x.nama}`,
+          komponen: x.komponen,
+          arkas: "Ya"
+        }));
+        logMsg(`ℹ Sheet 2.2 tidak terpisah → sistem otomatis menurunkan ${state.prioritas.length} Rekomendasi Prioritas dari indikator berskor < 70.`);
+      }
+    }
+    if (foundLap > 0 && foundAll === 0) {
+      state.keseluruhan = state.laporan.map(x => ({
+        kode: x.kode,
+        identifikasi: `${x.kode} ${x.nama} (Skor ${fmtNum(x.skorKini)} - ${x.label})`,
+        akar: `Penguatan berkelanjutan mutu ${x.nama} pada satuan pendidikan`,
+        benahi: `Pembenahan dan pengembangan program ${x.nama} selama periode RKJM ${state.meta.periode}`,
+        inspirasi: `Integrasi kegiatan intrakurikuler, kokurikuler 8 Dimensi Profil Lulusan, dan PBD Rapor Pendidikan`,
+        komponen: x.komponen,
+        arkas: "Ya"
+      }));
+      logMsg(`ℹ Sheet 2.1 tidak terpisah → sistem otomatis menurunkan ${state.keseluruhan.length} Rekomendasi Keseluruhan dari Laporan Rapor.`);
+    }
+
+    renderAll();
+    logMsg("★ Selesai! Seluruh poin RKJM (Bab III, IV, V, dan VI) telah diperbarui otomatis. Buka Tab 6 untuk pratinjau & cetak.");
+  } catch (err) {
+    logMsg("✖ Gagal membaca file: " + err.message);
+    alert("Gagal membaca file XLSX: " + err.message + "\nAnda juga bisa menyalin baris dari Excel lalu menempelkannya pada bagian C.");
+  }
+  ev.target.value = "";
+}
+
+function parsePasted(type) {
+  const idMap = { lap: "pasteLap", prio: "pastePrio", all: "pasteAll" };
+  const raw = (document.getElementById(idMap[type]).value || "").trim();
+  if (!raw) { alert("Tempel data dari Excel terlebih dahulu."); return; }
+  const rows = raw.split(/\r?\n/).map(line => line.split("\t").map(c => c.trim()));
+  if (type === "lap") {
+    const parsed = extractLaporanFromRows(rows);
+    if (parsed.length) { state.laporan = parsed; logMsg(`✔ Tempel manual: ${parsed.length} indikator Laporan Rapor masuk.`); }
+    else { alert("Tidak ada baris skor numerik yang terbaca. Pastikan kolom menyertakan Kode, Indikator, dan Skor."); return; }
+  } else if (type === "prio") {
+    const parsed = extractRekomFromRows(rows);
+    if (parsed.length) { state.prioritas = parsed; logMsg(`✔ Tempel manual: ${parsed.length} Rekomendasi Prioritas masuk.`); }
+  } else {
+    const parsed = extractRekomFromRows(rows);
+    if (parsed.length) { state.keseluruhan = parsed; logMsg(`✔ Tempel manual: ${parsed.length} Rekomendasi Keseluruhan masuk.`); }
+  }
+  renderAll();
+}
+
+// Drag & Drop support
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => {
+  e.preventDefault(); dz.classList.remove("dragover");
+  if (e.dataTransfer.files.length) {
+    handleXlsxUpload({ target: { files: e.dataTransfer.files, value: "" } });
+  }
+});
+
+// ============================================================================
+// SAMPLE DATA (SDN ciptagumati 2026–2029)
+// ============================================================================
+function loadSampleData() {
+  state.laporan = [
+  {
+    "kode": "A.1",
+    "nama": "Kemampuan Literasi",
+    "skorKini": 66.67,
+    "skorLalu": 40.91,
+    "tren": "Naik 25,76",
+    "label": "Sedang",
+    "komponen": "1. Kurikulum dan Pembelajaran"
+  },
+  {
+    "kode": "A.2",
+    "nama": "Kemampuan Numerasi",
+    "skorKini": 79.49,
+    "skorLalu": 13.64,
+    "tren": "Naik 65,85",
+    "label": "Baik",
+    "komponen": "1. Kurikulum dan Pembelajaran"
+  },
+  {
+    "kode": "A.3",
+    "nama": "Karakter",
+    "skorKini": 60.01,
+    "skorLalu": 51.78,
+    "tren": "Instrumen Baru / N/A",
+    "label": "Baik",
+    "komponen": "1. Kurikulum dan Pembelajaran"
+  },
+  {
+    "kode": "C.3",
+    "nama": "Pengalaman Pelatihan PTK",
+    "skorKini": "",
+    "skorLalu": 0.0,
+    "tren": "Instrumen Baru / N/A",
+    "label": "Tidak Tersedia",
+    "komponen": "5. Ketenagaan"
+  },
+  {
+    "kode": "C.4",
+    "nama": "Kompetensi Pendidik",
+    "skorKini": "",
+    "skorLalu": "",
+    "tren": "Instrumen Baru / N/A",
+    "label": "Tidak Tersedia",
+    "komponen": "5. Ketenagaan"
+  },
+  {
+    "kode": "D.1",
+    "nama": "Kualitas Pembelajaran",
+    "skorKini": 63.11,
+    "skorLalu": 57.05,
+    "tren": "Instrumen Baru / N/A",
+    "label": "Baik",
+    "komponen": "1. Kurikulum dan Pembelajaran"
+  },
+  {
+    "kode": "D.2",
+    "nama": "Refleksi dan Perbaikan Pembelajaran oleh Guru",
+    "skorKini": 65.32,
+    "skorLalu": 61.84,
+    "tren": "Naik 3,48",
+    "label": "Baik",
+    "komponen": "5. Ketenagaan"
+  },
+  {
+    "kode": "D.3",
+    "nama": "Kepemimpinan Instruksional",
+    "skorKini": 66.17,
+    "skorLalu": 52.15,
+    "tren": "Naik 14,02",
+    "label": "Baik",
+    "komponen": "2. Administrasi dan Manajemen Sekolah"
+  },
+  {
+    "kode": "D.4",
+    "nama": "Iklim Keamanan Satuan Pendidikan",
+    "skorKini": 69.26,
+    "skorLalu": 62.18,
+    "tren": "Naik 7,08",
+    "label": "Baik",
+    "komponen": "9. Lingkungan dan Budaya Sekolah"
+  },
+  {
+    "kode": "D.6",
+    "nama": "Iklim Kesetaraan Gender",
+    "skorKini": 57.65,
+    "skorLalu": 50.49,
+    "tren": "Naik 7,16",
+    "label": "Sedang",
+    "komponen": "4. Sarana dan Prasarana"
+  },
+  {
+    "kode": "D.8",
+    "nama": "Iklim Kebinekaan",
+    "skorKini": 67.91,
+    "skorLalu": 56.25,
+    "tren": "Naik 11,66",
+    "label": "Baik",
+    "komponen": "9. Lingkungan dan Budaya Sekolah"
+  },
+  {
+    "kode": "D.10",
+    "nama": "Iklim Inklusivitas",
+    "skorKini": 71.23,
+    "skorLalu": 49.75,
+    "tren": "Naik 21,48",
+    "label": "Baik",
+    "komponen": "7. Peserta Didik"
+  },
+  {
+    "kode": "D.18",
+    "nama": "Kesiapsiagaan Bencana dan Perubahan Iklim",
+    "skorKini": 67.14,
+    "skorLalu": 55.43,
+    "tren": "Naik 11,71",
+    "label": "Baik",
+    "komponen": "9. Lingkungan dan Budaya Sekolah"
+  },
+  {
+    "kode": "D.19",
+    "nama": "Tujuh Kebiasaan Anak Indonesia Hebat",
+    "skorKini": 5.79,
+    "skorLalu": 6.79,
+    "tren": "Instrumen Baru / N/A",
+    "label": "Sedang",
+    "komponen": "7. Peserta Didik"
+  },
+  {
+    "kode": "E.1",
+    "nama": "Partisipasi Warga Satuan Pendidikan",
+    "skorKini": 63.43,
+    "skorLalu": 56.11,
+    "tren": "Naik 7,32",
+    "label": "Baik",
+    "komponen": "8. Peran Serta Masyarakat"
+  },
+  {
+    "kode": "E.2",
+    "nama": "Proporsi Pemanfaatan Sumber Daya Sekolah untuk Peningkatan Mutu",
+    "skorKini": 70.48,
+    "skorLalu": 35.84,
+    "tren": "Naik 34,64",
+    "label": "Baik",
+    "komponen": "6. Pembiayaan dan Pendanaan"
+  },
+  {
+    "kode": "E.3",
+    "nama": "Pemanfaatan TIK untuk Pengelolaan Anggaran",
+    "skorKini": 74.69,
+    "skorLalu": 63.17,
+    "tren": "Naik 11,52",
+    "label": "Baik",
+    "komponen": "6. Pembiayaan dan Pendanaan"
+  },
+  {
+    "kode": "E.5",
+    "nama": "Program dan Kebijakan Satuan Pendidikan",
+    "skorKini": 52.49,
+    "skorLalu": 53.21,
+    "tren": "Turun 0,72",
+    "label": "Sedang",
+    "komponen": "3. Organisasi dan Kelembagaan"
+  },
+  {
+    "kode": "E.6",
+    "nama": "Ketersediaan Buku Pendidikan",
+    "skorKini": "",
+    "skorLalu": "",
+    "tren": "Instrumen Baru / N/A",
+    "label": "Tidak Tersedia",
+    "komponen": "4. Sarana dan Prasarana"
+  },
+  {
+    "kode": "E.7",
+    "nama": "Indeks Fasilitas Satuan Pendidikan",
+    "skorKini": 45.36,
+    "skorLalu": 66.39,
+    "tren": "Turun 21,03",
+    "label": "Kurang",
+    "komponen": "4. Sarana dan Prasarana"
+  },
+  {
+    "kode": "E.8",
+    "nama": "Indeks Kesesuaian Penyelenggaraan Rombongan Belajar",
+    "skorKini": 83.33,
+    "skorLalu": "",
+    "tren": "Instrumen Baru / N/A",
+    "label": "Sedang",
+    "komponen": "2. Administrasi dan Manajemen Sekolah"
+  }
+];
+  state.prioritas = [
+  {
+    "kode": "A.1",
+    "identifikasi": "A.1 Kemampuan Literasi (Sedang - 66,67%)",
+    "akar": "A.1 Kemampuan literasi → A.1.1 Kompetensi MembacaTeks Informasi",
+    "benahi": "Kemampuan untuk memahami teks informasi berkaitan erat dengan kemampuan literasi murid secara keseluruhan.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik meningkatkan kompetensi dalam mengembangkan pembelajaran membaca teks informasi melalui pelatihan, diskusi pada kelompok belajar,... 2. Kepala satuan pendidikan dan pendidik merencanakan serta mengimplementasikan pembelajaran yang mengembangkan kemampuan murid dalam membaca, memahami, menginterpretasik...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.1",
+    "identifikasi": "A.1 Kemampuan Literasi (Sedang - 66,67%)",
+    "akar": "D.2 Refleksi dan perbaikan pembelajaran oleh guru → D.2.2 Refleksi Atas Praktik Mengajar",
+    "benahi": "Perbaikan pembelajaran berdasarkan refleksi yang dilakukan pendidik dan kepala sekolah akan mendukung pembelajaran murid di kelas yang berdampak kepada kemampuan literasi murid.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik meningkatkan kompetensi dalam melakukan refleksi dan memperbaiki praktik mengajar melalui pelatihan, diskusi kelompok belajar, be... 2. Kepala satuan pendidikan mengembangkan program refleksi dan perbaikan pembelajaran secara berkala melalui kelompok belajar, supervisi akademik, dan evaluasi pembelajar...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.1",
+    "identifikasi": "D.1 Kualitas Pembelajaran (Baik - 63,11)",
+    "akar": "D.1 Kualitas pembelajaran → D.1.5 Ketersediaan Muatan Wajib Bahasa Daerah dalam Pembelajaran",
+    "benahi": "Penyediaan muatan wajib bahasa daerah yang terintegrasi dalam berbagai kegiatan pembelajaran dan pembiasaan sesuai dengan ketentuan yang berlaku dapat mendukung pelestarian bahasa daerah dan penguatan kualitas pembelajaran.",
+    "inspirasi": "1. Kepala satuan pendidikan bersama pendidik memetakan muatan bahasa daerah yang dapat diintegrasikan dalam berbagai kegiatan pembelajaran dan pembiasaan. Inspirasi benah... 2. Pendidik mengembangkan kegiatan pembelajaran yang mengintegrasikan muatan bahasa daerah, misalnya Bahasa Indonesia, seni budaya, literasi, atau kegiatan pembelajaran l...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.1",
+    "identifikasi": "D.1 Kualitas Pembelajaran (Baik - 63,11)",
+    "akar": "D.2 Refleksi dan perbaikan pembelajaran oleh guru → D.2.2 Refleksi Atas Praktik Mengajar",
+    "benahi": "Kebiasaan pendidik merefleksikan praktik mengajarnya berdasarkan bukti, dengan hasil refleksi yang menjadi dasar perbaikan pembelajaran.",
+    "inspirasi": "1. Pendidik menuliskan catatan refleksi singkat setelah pembelajaran dengan pertanyaan terarah, misalnya bagian mana yang dipahami murid, bagian mana yang belum, dan apa ... 2. Kepala satuan pendidikan dan pendidik merancang dan melaksanakan proses pembelajaran yang mengintegrasikan sesi refleksi atas praktik mengajar untuk meningkatkan kuali...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.4",
+    "identifikasi": "D.4 Iklim Keamanan Satuan Pendidikan (Baik - 69,26)",
+    "akar": "D.4 Iklim keamanan satuan pendidikan → D.4.3 Pemahaman dan Sikap Guru terhadap Perundungan",
+    "benahi": "Aktivitas peningkatan kapasitas satuan pendidikan dalam pemahaman dan kemampuan mengenali berbagai bentuk perundungan, memahami faktor risiko dan dampaknya terhadap murid, serta menerapkan sikap dan respons yang tepat untuk mencegah dan menangani perundungan sehingga tercipta lingkungan belajar yang aman, nyaman, dan saling menghargai.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik meningkatkan kompetensi agar dapat menemukenali bentuk-bentuk perundungan sebagai bentuk penindasan yang dilakukan secara sengaja... 2. Kepala satuan pendidikan dan pendidik merancang pembelajaran yang dapat mencegah dan menangani segala bentuk perundungan dalam aktivitas intrakurikuler, kokurikuler, d...",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.4",
+    "identifikasi": "D.4 Iklim Keamanan Satuan Pendidikan (Baik - 69,26)",
+    "akar": "E.5 Program dan kebijakan satuan pendidikan → E.5.3 Program dan Kebijakan Satuan Pendidikan tentang Kekerasan Seksual",
+    "benahi": "Aktivitas peningkatan kapasitas satuan pendidikan yang bertujuan mendukung terlaksananya program dan kebijakan sekolah terkait kekerasan seksual yang dapat menanggulangi perbuatan yang merendahkan, menghina, melecehkan, menyerang bagian tubuh atau organ reproduksi seseorang yang berdampak pada iklim keamanan sekolah.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik mempelajari tentang program dan kebijakan mengenai pencegahan dan penanganan kekerasan seksual di satuan pendidikan untuk menduku... 2. Kepala satuan pendidikan dan pendidik mengintegrasikan pengetahuan tentang program dan kebijakan mengenai pencegahan dan penanganan kekerasan seksual pada beragam akti...",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.3",
+    "identifikasi": "A.3 Karakter (Baik - 60,01)",
+    "akar": "A.3 Karakter → A.3.10 Penalaran Kritis",
+    "benahi": "Rasa ingin tahu serta kebiasaan menelaah informasi, menyampaikan alasan logis, dan mengambil keputusan berdasarkan bukti mendukung penguatan penalaran kritis murid.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik menyiapkan dukungan penguatan penalaran kritis melalui pengembangan kompetensi pendidik, penyediaan sumber belajar yang beragam, ... 2. Kepala satuan pendidikan dan pendidik merencanakan dan melaksanakan pembelajaran yang menumbuhkan rasa ingin tahu serta kemampuan menelaah informasi dan menyampaikan a...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.3",
+    "identifikasi": "A.3 Karakter (Baik - 60,01)",
+    "akar": "D.2 Refleksi dan perbaikan pembelajaran oleh guru → D.2.2 Refleksi Atas Praktik Mengajar",
+    "benahi": "Perbaikan pembelajaran yang berangkat dari refleksi kepala satuan pendidikan dan pendidik atas praktik mengajarnya, termasuk praktik yang menunjang penguatan karakter murid.",
+    "inspirasi": "1. Pendidik menuliskan catatan refleksi singkat setelah pembelajaran tentang perilaku murid yang teramati, misalnya kerja sama atau tanggung jawab, dan praktik mengajar y... 2. Kepala satuan pendidikan dan pendidik mengimplementasikan pengetahuan tentang refleksi atas praktik mengajar pada beragam aktivitas intrakurikuler, kokurikuler, dan/at...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.8",
+    "identifikasi": "D.8 Iklim Kebinekaan (Baik - 67,91)",
+    "akar": "D.8 Iklim Kebinekaan → D.8.3 Toleransi dan Kesetaraan Murid",
+    "benahi": "Aktivitas peningkatan kapasitas satuan pendidikan dalam mendukung terciptanya lingkungan satuan pendidikan yang mendukung kesetaraan dan keragaman agama dan budaya",
+    "inspirasi": "1. Kepala satuan pendidikan dan seluruh warga sekolah meningkatkan kompetensi terkait toleransi, kesetaraan, penghargaan terhadap perbedaan, dan pencegahan diskriminasi a... 2. Kepala satuan pendidikan dan pendidik merancang dan melaksanakan program intrakurikuler, kokurikuler, dan/atau ekstrakurikuler yang memberikan ruang bagi murid untuk b...",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.8",
+    "identifikasi": "D.8 Iklim Kebinekaan (Baik - 67,91)",
+    "akar": "E.5 Program dan kebijakan satuan pendidikan → E.5.3 Program dan Kebijakan Satuan Pendidikan tentang Kekerasan Seksual",
+    "benahi": "Aktivitas peningkatan kapasitas satuan pendidikan yang bertujuan mendukung terlaksananya program dan kebijakan satuan pendidikan terkait kekerasan seksual yang dapat menanggulangi perbuatan yang merendahkan, menghina, melecehkan, menyerang bagian tubuh atau organ reproduksi seseorang.",
+    "inspirasi": "1. Kepala satuan pendidikan, pendidik, dan murid meningkatkan kompetensi dalam pencegahan kekerasan seksual melalui pelatihan dan refleksi untuk mendukung peningkatan ikl... 2. Kepala satuan pendidikan, pendidik, dan murid merancang dan melaksanakan program intrakurikuler dan/atau kokurikuler, dan/atau ekstrakurikuler yang memiliki nilai-nila...",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.2",
+    "identifikasi": "A.2 Kemampuan Numerasi (Baik - 79,49%)",
+    "akar": "A.2 Kemampuan numerasi → A.2.4 Kompetensi pada Domain Data dan Ketidakpastian",
+    "benahi": "Kemampuan untuk memahami  data dan ketidakpastian berkaitan erat dengan kemampuan numerasi murid secara keseluruhan.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik meningkatkan kompetensi dengan mempelajari tentang domain data dan ketidakpastian sebagai bagian dari kemampuan numerasi melalui ... 2. Kepala satuan pendidikan dan pendidik merencanakan serta melaksanakan pembelajaran yang mengintegrasikan domain data dan ketidakpastian melalui kegiatan intrakurikuler...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.2",
+    "identifikasi": "A.2 Kemampuan Numerasi (Baik - 79,49%)",
+    "akar": "A.1 Kemampuan literasi → A.1.1 Kompetensi MembacaTeks Informasi",
+    "benahi": "Aktivitas belajar pendidik dan kepala sekolah yang bertujuan meningkatkan kompetensi murid dalam memahami, menggunakan, merefleksi, dan mengevaluasi teks untuk mampu berpikir menggunakan konsep, prosedur, fakta, dan alat matematikan dalam menyelesaika masalah sehari-hari pada berbagai jenis konteks yang relevan sehingga berdampak kepada kemampuan numerasi murid.",
+    "inspirasi": "1. Kepala satuan pendidikan dan pendidik meningkatkan kompetensi dengan mempelajari tentang teks informasi yang berorientasi pada penguatan kemampuan numerasi melalui pel... 2. Kepala satuan pendidikan dan pendidik merencanakan serta melaksanakan pembelajaran yang mengintegrasikan kegiatan membaca teks informasi dengan numerasi melalui intrak...",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  }
+];
+  state.keseluruhan = [
+  {
+    "kode": "A.1",
+    "identifikasi": "A.1 Kemampuan Literasi (66,67% - Sedang, +25,76 | 15 pasang di 2.1)",
+    "akar": "A.1.1 Teks Informasi (53,46), A.1.3 Menemukan Isi Teks (49,66), D.2.2 Refleksi Mengajar (60,11)",
+    "benahi": "Penguatan pembelajaran membaca teks informasi & sastra, pemberdayaan perpustakaan, serta pengadaan buku 1:1 & nonteks.",
+    "inspirasi": "Pelatihan guru literasi di Rumah Pendidikan, membaca 15 menit harian, pojok baca aktif, dan simulasi TKA Bahasa Indonesia.",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.1",
+    "identifikasi": "D.1 Kualitas Pembelajaran (63,11 - Baik | 12 pasang di 2.1)",
+    "akar": "D.1.5 Muatan Wajib Bahasa Daerah (43,16), D.2.2 Refleksi Praktik Mengajar (60,11)",
+    "benahi": "Integrasi Muatan Wajib Bahasa Daerah (Sunda) dalam KSP/pembelajaran/pembiasaan (Modul SABDA) & sintaks Deep Learning.",
+    "inspirasi": "Lokakarya KSP, pembuatan media Bahasa Sunda, supervisi klinis, dan refleksi rutin di Kombel internal.",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.4",
+    "identifikasi": "D.4 Iklim Keamanan Sekolah (69,26 - Baik, +7,08 | 31 pasang di 2.1)",
+    "akar": "D.4.3 Pemahaman Guru Anti-Perundungan (57,79), E.5.3 Kebijakan Kekerasan Seksual (42,00)",
+    "benahi": "Penguatan program kerja Tim TPPK (Permendikbudristek 46/2023), SOP anti-perundungan & pencegahan kekerasan seksual.",
+    "inspirasi": "Sosialisasi warga sekolah, kanal pelaporan aman, serta kelas parenting bersama Komite Sekolah.",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.3",
+    "identifikasi": "A.3 Karakter (60,01 - Baik | 24 pasang di 2.1)",
+    "akar": "A.3.10 Penalaran Kritis (53,64), D.2.2 Refleksi Praktik Mengajar (60,11)",
+    "benahi": "Penguatan Delapan Dimensi Profil Lulusan melalui proyek kokurikuler pemecahan masalah & pembinaan karakter harian.",
+    "inspirasi": "Kokurikuler lintas disiplin berbasis kearifan lokal minimal 2 tema/tahun, budaya 5S & Gelar Karya Murid.",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.8",
+    "identifikasi": "D.8 Iklim Kebinekaan (67,91 - Baik, +11,66 | 22 pasang di 2.1)",
+    "akar": "D.8.3 Toleransi & Kesetaraan Murid (66,92), E.5.3 Kebijakan Kekerasan Seksual (42,00), D.6 Gender (57,65)",
+    "benahi": "Penguatan budaya toleransi, kepemimpinan murid setara, & pencegahan segala bentuk diskriminasi/kekerasan.",
+    "inspirasi": "Pembinaan kepemimpinan murid, pentas seni budaya daerah/Sunda & pelibatan orang tua/masyarakat.",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "A.2",
+    "identifikasi": "A.2 Kemampuan Numerasi (79,49% - Baik, +65,85 | 16 pasang di 2.1)",
+    "akar": "A.2.4 Domain Data & Ketidakpastian (49,48), A.1.1 Membaca Teks Informasi (53,46)",
+    "benahi": "Pertahankan capaian Baik & akselerasi menuju ≥85% melalui pendalaman Domain Data & Ketidakpastian serta alat peraga konkret.",
+    "inspirasi": "Klinik numerasi, kit alat peraga data/geometri, literasi soal cerita kontekstual & simulasi TKA Matematika.",
+    "komponen": "1. Kurikulum dan Pembelajaran",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "E.7",
+    "identifikasi": "E.7 Indeks Fasilitas Sekolah (45,36 - KURANG, -21,03 | Mendesak!)",
+    "akar": "E.7.6 Kelayakan Ruang (12,50), E.7.1 Fasilitas Ruang (14,29), E.7.2 Sanitasi (20,00); Modal: E.7.4 TIK (100)",
+    "benahi": "Rehabilitasi ruang kelas/perpustakaan (usulan DAK/APBD & BOSP), revitalisasi WC higienis & perawatan aset TIK (100).",
+    "inspirasi": "Pemeliharaan ringan kelas/toilet melalui BOSP, proposal DAK Fisik/CSR, serta jadwal optimalisasi perangkat TIK.",
+    "komponen": "4. Sarana dan Prasarana",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.19",
+    "identifikasi": "D.19 Tujuh Kebiasaan Anak Indonesia Hebat (5,79 - Sedang)",
+    "akar": "D.19.6 Bermasyarakat (3,80 - Kurang), D.19.3 Berolahraga (5,14 - Sedang)",
+    "benahi": "Penguatan pembiasaan & jurnal 7 KAIH bersama orang tua, proyek sosial bermasyarakat, dan olahraga rutin sekolah.",
+    "inspirasi": "Gotong royong/bakti sosial murid, senam Anak Indonesia Hebat, dan pemantauan kebiasaan di rumah bersama orang tua.",
+    "komponen": "7. Peserta Didik",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "D.18",
+    "identifikasi": "D.18 Kesiapsiagaan Bencana & Perubahan Iklim (67,14 - Baik, +11,71)",
+    "akar": "D.18.4 Pemahaman Perubahan Iklim (55,10 - Kurang), D.18.5 Kebijakan Iklim (57,71)",
+    "benahi": "Integrasi edukasi perubahan iklim, kebijakan pilah sampah/sekolah hijau, dan simulasi tanggap bencana (SPAB).",
+    "inspirasi": "Kokurikuler pelestarian lingkungan, pengadaan tempat sampah terpilah & simulasi evakuasi bersama BPBD/Puskesmas.",
+    "komponen": "9. Lingkungan dan Budaya Sekolah",
+    "arkas": "Ya"
+  },
+  {
+    "kode": "E.5",
+    "identifikasi": "E.5 Kebijakan (52,49 Turun), E.8.1 Rombel (66,67) & C.3/E.6 Survei N/A",
+    "akar": "E.5.3/E.5.1 Kebijakan TPPK, E.8.1 Rasio Rombel Kurang, serta C.3 & E.6 belum terjawab pada Sulingjar",
+    "benahi": "Penataan rasio rombel SPMB tanpa calistung, kepatuhan pengisian Sulingjar 100% (C.3 & E.6), serta kesiapan B. Inggris III & KKA V–VI.",
+    "inspirasi": "Pemutakhiran Dapodik/Sulingjar terkoordinasi, Kombel 2x/bln, pelatihan PMKKA & pemenuhan beban kerja 37,5 jam/mgg.",
+    "komponen": "3. Organisasi dan Kelembagaan",
+    "arkas": "Ya"
+  }
+];
+  fillMetaInputs();
+  renderAll();
+  logMsg("✔ Data resmi Rapor Pendidikan 2026 SD NEGERI CIPTAGUMATI (NPSN 20207517 — update 25 Nov 2026) berhasil dimuat: 21 indikator utama, 12 Rekon Prioritas (2.2), dan 10 klaster Rekon Keseluruhan (2.1).");
+}
+
+// ============================================================================
+// UI BINDINGS & TABLE EDITORS
+// ============================================================================
+function switchTab(id) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+  if (id === "preview") renderRKJMDocument();
+}
+
+function fillMetaInputs() {
+  const m = state.meta;
+  const map = {
+    "f-nama":"nama","f-npsn":"npsn","f-periode":"periode","f-tahun":"tahun","f-berdiri":"berdiri",
+    "f-akred":"akred","f-alamat":"alamat","f-desa":"desa","f-kec":"kec","f-kab":"kab",
+    "f-kepsek":"kepsek","f-nip":"nip","f-tgl":"tgl","f-s1":"s1","f-serdik":"serdik",
+    "f-chrome":"chrome","f-visi-short":"visiShort","f-visi-long":"visiLong"
+  };
+  for (const [id, key] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el) el.value = m[key];
+  }
+}
+
+function syncMeta() {
+  const m = state.meta;
+  const map = {
+    "f-nama":"nama","f-npsn":"npsn","f-periode":"periode","f-tahun":"tahun","f-berdiri":"berdiri",
+    "f-akred":"akred","f-alamat":"alamat","f-desa":"desa","f-kec":"kec","f-kab":"kab",
+    "f-kepsek":"kepsek","f-nip":"nip","f-tgl":"tgl","f-s1":"s1","f-serdik":"serdik",
+    "f-chrome":"chrome","f-visi-short":"visiShort","f-visi-long":"visiLong"
+  };
+  for (const [id, key] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el) m[key] = el.value;
+  }
+  renderRKJMDocument();
+}
+
+function uploadImg(ev, key) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    ASSETS[key] = reader.result;
+    renderRKJMDocument();
+    logMsg(`✔ Gambar ${key} berhasil diperbarui.`);
+  };
+  reader.readAsDataURL(f);
+}
+
+function kompOptionsHtml(selected) {
+  return KOMPONEN_LIST.map(k => `<option value="${esc(k)}" ${k===selected?"selected":""}>${esc(k)}</option>`).join("");
+}
+
+function renderEditorTables() {
+  // 1. Laporan
+  const tbLap = document.getElementById("tbody-lap");
+  tbLap.innerHTML = state.laporan.map((r, i) => {
+    const d = (parseFloat(r.skorKini) - parseFloat(r.skorLalu));
+    const dStr = isNaN(d) ? (r.tren || "-") : (d >= 0 ? "+" : "") + d.toFixed(1).replace(".", ",");
+    const cls = r.label === "Baik" ? "b-baik" : (r.label === "Sedang" ? "b-sedang" : "b-kurang");
+    return `<tr>
+      <td><input type="text" value="${esc(r.kode)}" onchange="upd('lap',${i},'kode',this.value)"></td>
+      <td><input type="text" value="${esc(r.nama)}" onchange="upd('lap',${i},'nama',this.value)"></td>
+      <td><input type="number" step="0.1" value="${r.skorKini}" onchange="upd('lap',${i},'skorKini',this.value)"></td>
+      <td><input type="number" step="0.1" value="${r.skorLalu}" onchange="upd('lap',${i},'skorLalu',this.value)"></td>
+      <td style="text-align:center;font-weight:700">${dStr}</td>
+      <td style="text-align:center"><span class="badge ${cls}">${esc(r.label)}</span></td>
+      <td><select onchange="upd('lap',${i},'komponen',this.value)">${kompOptionsHtml(r.komponen)}</select></td>
+      <td style="text-align:center"><button class="btn btn-danger btn-sm" onclick="delRow('lap',${i})">×</button></td>
+    </tr>`;
+  }).join("");
+
+  // 2. Prioritas & Keseluruhan
+  ["prio", "all"].forEach(type => {
+    const arr = type === "prio" ? state.prioritas : state.keseluruhan;
+    const tb = document.getElementById(type === "prio" ? "tbody-prio" : "tbody-all");
+    tb.innerHTML = arr.map((r, i) => `<tr>
+      <td><input type="text" value="${esc(r.kode)}" onchange="upd('${type}',${i},'kode',this.value)"></td>
+      <td><textarea onchange="upd('${type}',${i},'identifikasi',this.value)">${esc(r.identifikasi)}</textarea></td>
+      <td><textarea onchange="upd('${type}',${i},'akar',this.value)">${esc(r.akar)}</textarea></td>
+      <td><textarea onchange="upd('${type}',${i},'benahi',this.value)">${esc(r.benahi)}</textarea></td>
+      <td><textarea onchange="upd('${type}',${i},'inspirasi',this.value)">${esc(r.inspirasi)}</textarea></td>
+      <td><select onchange="upd('${type}',${i},'komponen',this.value)">${kompOptionsHtml(r.komponen)}</select></td>
+      <td><select onchange="upd('${type}',${i},'arkas',this.value)"><option ${r.arkas==="Ya"?"selected":""}>Ya</option><option ${r.arkas==="Tidak"?"selected":""}>Tidak</option></select></td>
+      <td style="text-align:center"><button class="btn btn-danger btn-sm" onclick="delRow('${type}',${i})">×</button></td>
+    </tr>`).join("");
+  });
+
+  // Update KPIs & badges
+  document.getElementById("bdg-lap").textContent = state.laporan.length;
+  document.getElementById("bdg-prio").textContent = state.prioritas.length;
+  document.getElementById("bdg-all").textContent = state.keseluruhan.length;
+  document.getElementById("kpi-lap").textContent = state.laporan.length;
+  document.getElementById("kpi-prio").textContent = state.prioritas.length;
+  document.getElementById("kpi-all").textContent = state.keseluruhan.length;
+  const numRows = state.laporan.filter(b => b.kode !== "D.19" && b.skorKini !== "" && !isNaN(parseFloat(b.skorKini)));
+  const avg = numRows.length ? (numRows.reduce((a,b)=>a+parseFloat(b.skorKini),0)/numRows.length) : NaN;
+  document.getElementById("kpi-avg").textContent = isNaN(avg) ? "Sumber: Poster 2025 (Unggah .xlsx utk skor)" : "Rata-rata: " + fmtNum(avg);
+}
+
+function upd(type, idx, field, val) {
+  const arr = type === "lap" ? state.laporan : (type === "prio" ? state.prioritas : state.keseluruhan);
+  if (field === "skorKini" || field === "skorLalu") {
+    arr[idx][field] = parseFloat(val) || 0;
+    arr[idx].label = calcLabel(arr[idx].skorKini);
+  } else {
+    arr[idx][field] = val;
+  }
+  renderAll();
+}
+
+function addRow(type) {
+  if (type === "lap") state.laporan.push({ kode:"A.1", nama:"Indikator Baru", skorKini:70, skorLalu:65, label:"Baik", komponen:KOMPONEN_LIST[0] });
+  else if (type === "prio") state.prioritas.push({ kode:"D.1", identifikasi:"Identifikasi Prioritas Baru", akar:"Akar Masalah", benahi:"Kegiatan Benahi", inspirasi:"Inspirasi Kegiatan Benahi", komponen:KOMPONEN_LIST[0], arkas:"Ya" });
+  else state.keseluruhan.push({ kode:"A.1", identifikasi:"Identifikasi Baru", akar:"Akar Masalah", benahi:"Kegiatan Benahi", inspirasi:"Inspirasi Kegiatan Benahi", komponen:KOMPONEN_LIST[0], arkas:"Ya" });
+  renderAll();
+}
+
+function delRow(type, idx) {
+  if (type === "lap") state.laporan.splice(idx, 1);
+  else if (type === "prio") state.prioritas.splice(idx, 1);
+  else state.keseluruhan.splice(idx, 1);
+  renderAll();
+}
+
+function renderAll() {
+  renderEditorTables();
+  renderRKJMDocument();
+}
+
+// ============================================================================
+// DYNAMIC RKJM DOCUMENT RENDERER (BAB I–VII + REKON PRIORITAS & KESELURUHAN)
+// ============================================================================
+function getOpt(id) { const el = document.getElementById(id); return el ? el.checked : true; }
+
+function getIndicator(code) {
+  return state.laporan.find(x => (x.kode || "").toUpperCase() === code.toUpperCase());
+}
+
+function renderRKJMDocument() {
+  const m = state.meta;
+  const optBab3 = getOpt("opt-bab3");
+  const optBab4 = getOpt("opt-bab4");
+  const optSwot = getOpt("opt-swot");
+  const optPrio = getOpt("opt-prio");
+  const optAll  = getOpt("opt-all");
+  const optBagan = getOpt("opt-bagan");
+
+  const lit = getIndicator("A.1");
+  const num = getIndicator("A.2");
+  const kar = getIndicator("A.3");
+  const kp  = getIndicator("D.1");
+  const ptk = getIndicator("C.3");
+  const amn = getIndicator("D.4");
+
+  const numLap = state.laporan.filter(b => b.kode !== "D.19" && b.skorKini !== "" && !isNaN(parseFloat(b.skorKini)));
+  const avgLap = numLap.length ? numLap.reduce((a, b) => a + parseFloat(b.skorKini), 0) / numLap.length : NaN;
+  const baikList   = state.laporan.filter(x => x.label === "Baik" && x.kode !== "D.19").sort((a,b) => (parseFloat(b.skorKini)||0) - (parseFloat(a.skorKini)||0));
+  const lemahList  = state.laporan.filter(x => x.label === "Kurang" || x.label === "Sedang").sort((a,b) => (parseFloat(a.skorKini)||999) - (parseFloat(b.skorKini)||999));
+
+  const fmtInd = (obj, def) => !obj ? def : (obj.skorKini !== "" && !isNaN(parseFloat(obj.skorKini)) ? `${fmtNum(obj.skorKini)} (${obj.label})` : `${obj.label}${obj.tren ? " - " + obj.tren : ""}`);
+  const litTxt = fmtInd(lit, "Sedang (Turun)");
+  const numTxt = fmtInd(num, "Kurang (Turun)");
+  const kpTxt  = fmtInd(kp, "Sedang (Turun)");
+  const litNumVal = parseFloat(lit?.skorKini);
+  const targetLitNum = isNaN(litNumVal) ? 80 : Math.max(80, Math.min(95, Math.ceil((litNumVal + 7) / 5) * 5));
+
+  // Build IFAS dynamic rows from Rapor Pendidikan + school data
+  const ifasRows = [
+    { f:`Kualifikasi S1 & Sertifikasi Pendidik Guru`, k:"Kekuatan (S)", b:0.20, r:(m.s1>=90?4:3), c:`${m.s1}% guru S1 & ${m.serdik}% tersertifikasi` },
+    { f: optSwot && baikList[0] ? `Capaian ${baikList[0].kode} ${baikList[0].nama} (Rapor Pendidikan)` : `Capaian Skor Literasi & Numerasi`, k:"Kekuatan (S)", b:0.20, r:3, c: optSwot && baikList[0] ? `${fmtInd(baikList[0], "Sedang (Naik)")}` : `Skor ${litTxt}` },
+    { f: optSwot && baikList[1] ? `Capaian ${baikList[1].kode} ${baikList[1].nama} & Budaya 5S` : `Budaya 5S, Ibadah & Prestasi Nonakademik`, k:"Kekuatan (S)", b:0.15, r:3, c: optSwot && baikList[1] ? `${fmtInd(baikList[1], "Sedang")}` : `Juara tingkat kec. & kab.` },
+    { f:`Keterbatasan Chromebook (${m.chrome} unit) & Wi-Fi belum stabil`, k:"Kelemahan (W)", b:0.15, r:2, c:`Tersedia ${m.chrome} unit Chromebook` },
+    { f: optSwot && lemahList[0] ? `Capaian ${lemahList[0].kode} ${lemahList[0].nama} (Prioritas PBD)` : `Pemerataan Pembelajaran Deep Learning`, k:"Kelemahan (W)", b:0.15, r:(lemahList[0]?.skorKini < 50 ? 1 : 2), c: optSwot && lemahList[0] ? `${fmtInd(lemahList[0], "Kurang (Turun)")}` : `Skor ${kpTxt}` },
+    { f: optSwot && lemahList[1] ? `Capaian ${lemahList[1].kode} ${lemahList[1].nama} & Sanitasi` : `Rasio Sanitasi Putri & Perpustakaan belum ideal`, k:"Kelemahan (W)", b:0.15, r:(lemahList[1]?.skorKini < 50 ? 1 : 2), c: optSwot && lemahList[1] ? `${fmtInd(lemahList[1], "Sedang (Turun)")}` : `Rasio WC putri belum 1:40` }
+  ];
+  const ifasTotal = ifasRows.reduce((s, x) => s + x.b * x.r, 0);
+
+  // Build Dynamic BAB VI 9-Component Matrices merging Base + Rekon Prioritas + Rekon Keseluruhan
+  const baseBab6 = [
+    { komp: KOMPONEN_LIST[0], snp: "Standar Isi, Proses, SKL & Penilaian", rows: [
+      { kode:"1.1", sas:"Tersusun dan terlaksananya Kurikulum Satuan Pendidikan (KSP) berbasis Kurikulum Merdeka dengan pendekatan Pembelajaran Mendalam (Deep Learning).", prog:"Pengembangan, pengesahan, dan peninjauan berkala KSP berbasis Deep Learning.", ind:"1. Dokumen KSP terverifikasi & disahkan Dinas Pendidikan tiap awal TA.\n2. 100% guru memahami CP (Kep. Kepala BSKAP No. 046/H/KR/2025).", keg:"1. Pembentukan TPK.\n2. Lokakarya penyusunan & review KSP.\n3. Sosialisasi KSP kepada guru, komite, dan orang tua." },
+      { kode:"1.2", sas:`Meningkatnya kualitas pembelajaran mendalam terdiferensiasi, literasi (${litTxt}), numerasi (${numTxt}), dan asesmen autentik.`, prog:"Penguatan Praktik Pedagogis Deep Learning, Gerakan Literasi–Numerasi, Kokurikuler 8 Dimensi Profil Lulusan & 7 KAIH.", ind:`1. Skor Literasi & Numerasi meningkat mencapai ≥ ${targetLitNum},0 (Hijau).\n2. ≥ 85% guru menerapkan sintaks Deep Learning (Permendikdasmen 1/2026).\n3. 100% murid ikut min. 2 tema kokurikuler/tahun & pembiasaan 7 KAIH.`, keg:"1. Bimtek modul ajar Deep Learning & asesmen autentik.\n2. Pengadaan buku 1:1, pojok baca, klinik numerasi & Gelar Karya.\n3. Persiapan Bahasa Inggris Kls III (2027/2028) & KKA Kls V–VI." }
+    ]},
+    { komp: KOMPONEN_LIST[1], snp: "Standar Pengelolaan", rows: [
+      { kode:"2.1", sas:"Terwujudnya tata kelola administrasi sekolah, guru, dan ketatausahaan yang lengkap, tertib, dan berbasis data (PBD).", prog:"Digitalisasi Administrasi Sekolah dan Penyusunan RKT/RKAS Berbasis Rapor Pendidikan (PBD).", ind:"1. 100% PTK memiliki administrasi lengkap & mutakhir tiap semester.\n2. Kearsipan surat & Dapodik tertib fisik/digital.\n3. RKT & RKAS PBD disahkan tepat waktu.", keg:"1. Penyusunan SOP administrasi & tata persuratan.\n2. Pengadaan sarana administrasi & pembinaan arsip digital.\n3. Rapat kerja rutin evaluasi program kerja kepala sekolah." }
+    ]},
+    { komp: KOMPONEN_LIST[2], snp: "Standar Pengelolaan", rows: [
+      { kode:"3.1", sas:"Terwujudnya disiplin kerja, peraturan akademik konsisten, serta jejaring kemitraan kelembagaan yang aktif.", prog:"Penegakan Disiplin Kerja, Peraturan Akademik, dan Penguatan Kemitraan Lembaga.", ind:"1. Kehadiran PTK ≥ 95% per tahun.\n2. Peraturan Akademik & Tata Tertib terlaksana konsisten.\n3. Terjalin min. 3 kerja sama aktif (Puskesmas, Polsek/Babinsa, Perpusda).", keg:"1. Raker penyusunan & sosialisasi Peraturan Akademik.\n2. Pembinaan disiplin, sistem penghargaan & sanksi edukatif.\n3. Penjajakan & pelaksanaan MoU bersama instansi mitra." }
+    ]},
+    { komp: KOMPONEN_LIST[3], snp: "Standar Sarana dan Prasarana", rows: [
+      { kode:"4.1", sas:`Terpenuhinya ruang belajar layak, fasilitas digital TIK (saat ini ${m.chrome} Chromebook), perpustakaan, dan sanitasi higienis sesuai rasio.`, prog:"Pemeliharaan Ruang, Pengembangan Ekosistem Digital TIK & Revitalisasi Sanitasi Ramah Anak.", ind:"1. ≥ 85% ruang kelas/perabot kondisi baik; Ruang Kepsek/Guru/TU & perpus representatif.\n2. Internet stabil, listrik aman, Chromebook/PID bertambah bertahap.\n3. Rasio toilet 1:40 (putri) & 1:60 (putra), air bersih 100%.", keg:"1. Perbaikan perabot, rehab ringan kelas/Mushola & proposal DAK/APBD.\n2. Pengadaan bertahap Chromebook/PID, perbaikan listrik & Wi-Fi.\n3. Rehabilitasi toilet murid putri, sarana cuci tangan & tempat sampah terpilah." }
+    ]},
+    { komp: KOMPONEN_LIST[4], snp: "Standar Pendidik dan Tenaga Kependidikan", rows: [
+      { kode:"5.1", sas:`Meningkatnya kualifikasi S1 (saat ini ${m.s1}%), sertifikasi (${m.serdik}%), kompetensi PMKKA/TIK, serta pemenuhan beban kerja 37,5 jam/minggu.`, prog:"Pengembangan Keprofesian Berkelanjutan (PKB) Berbasis Kombel, Ruang GTK & Tata Kelola Beban Kerja.", ind:"1. 100% guru S1, ≥ 90% tersertifikasi, 100% cakap TIK.\n2. Kombel internal terlaksana min. 2x/bulan.\n3. 100% guru penuhi beban kerja 37,5 jam/minggu (Permendikdasmen 11/2025).", keg:"1. Kombel internal rutin (Lesson Study/refleksi Deep Learning) & KKG Gugus.\n2. Fasilitasi PPG, pelatihan Ruang GTK, PMKKA & Bimtek TIK.\n3. Penyusunan pembagian tugas proporsional & evaluasi kinerja PTK." }
+    ]},
+    { komp: KOMPONEN_LIST[5], snp: "Standar Pembiayaan", rows: [
+      { kode:"6.1", sas:"Terwujudnya pengelolaan Dana BOSP/ARKAS transparan, fokus belanja mutu PBD, serta optimalisasi PIP dan kemitraan non-mengikat.", prog:"Tata Kelola BOSP/ARKAS Akuntabel dan Diversifikasi Sumber Pendanaan Sah.", ind:"1. RKAS berbasis PBD disahkan tepat waktu melalui ARKAS.\n2. 100% LPJ/BKU BOSP bebas temuan (WTP).\n3. Murid berhak terdata PIP; min. 1 kemitraan non-BOSP/CSR per tahun.", keg:"1. Penyusunan RKAS partisipatif bersama Tim BOS & Komite.\n2. Penatausahaan BKU/SIPLah & publikasi papan transparansi dana.\n3. Pendataan berkala usulan PIP & penggalangan CSR non-mengikat." }
+    ]},
+    { komp: KOMPONEN_LIST[6], snp: "SKL, Standar Proses & Penilaian", rows: [
+      { kode:"7.1", sas:"Terselenggaranya SPMB transparan tanpa tes calistung, pembinaan prestasi, pendampingan TKA kelas VI, dan layanan BK inklusif.", prog:"Penyelenggaraan SPMB Ramah Anak, Pembinaan Prestasi, Simulasi TKA Kelas VI & Layanan BK.", ind:"1. 100% SPMB sesuai Permendikdasmen 3/2025; kehadiran ≥ 98%; DO 0%; kelulusan 100%.\n2. 100% peserta TKA Kls VI terlatih literasi–numerasi (Permendikdasmen 9/2025).\n3. Min. 3 ekskul unggulan aktif berprestasi tingkat kec./kab./prov.", keg:"1. Sosialisasi juknis SPMB ke PAUD/TK/RA & MPLS ramah anak.\n2. Pembinaan & simulasi TKA Kls VI serta lomba OSN/FTBI/O2SN/FLS2N/Pramuka.\n3. Layanan BK, pendampingan kesulitan belajar & pengayaan." }
+    ]},
+    { komp: KOMPONEN_LIST[7], snp: "Standar Pengelolaan", rows: [
+      { kode:"8.1", sas:"Meningkatnya partisipasi aktif Komite Sekolah, paguyuban orang tua, dan masyarakat dalam mendukung program sekolah.", prog:"Optimalisasi Peran Komite Sekolah, Program Kehumasan, dan Kelas Parenting Kolaboratif.", ind:"1. Program kehumasan & kanal informasi sekolah aktif.\n2. Rapat rutin Komite & orang tua min. 2x/semester.\n3. Tingkat kepuasan orang tua & masyarakat > 85%.", keg:"1. Revitalisasi 4 fungsi Komite Sekolah & rapat rutin.\n2. Kelas Parenting (edukasi pendampingan gawai bijak & pola asuh).\n3. Publikasi prestasi & pelibatan orang tua dalam Gelar Karya." }
+    ]},
+    { komp: KOMPONEN_LIST[8], snp: "Standar Pengelolaan & Sarpras", rows: [
+      { kode:"9.1", sas:"Terwujudnya lingkungan sekolah aman, asri, berpagar, sehat (PHBS), ramah anak, dan bebas kekerasan melalui Tim TPPK.", prog:"Penguatan Tim TPPK, Sekolah Ramah Anak, Pembangunan Pagar, dan Penataan Taman Sekolah.", ind:"1. SK TPPK aktif (Permendikbudristek 46/2023) dengan kasus kekerasan 0.\n2. Pagar pengaman & taman edukatif terbangun bertahap.\n3. Pembiasaan PHBS, UKS & Jumat Bersih konsisten.", keg:"1. Program kerja TPPK & sosialisasi anti-perundungan.\n2. Pembangunan bertahap pagar sekolah & penataan taman hijau.\n3. Jumat Bersih, pembinaan UKS bersama Puskesmas & sinergi keamanan." }
+    ]}
+  ];
+
+  // Helper to build Bab VI component HTML with injected Rekon Prioritas & Keseluruhan
+  function renderBab6Matrices() {
+    return baseBab6.map((sec, sIdx) => {
+      const pMatches = optPrio ? state.prioritas.filter(x => x.komponen === sec.komp) : [];
+      const aMatches = optAll ? state.keseluruhan.filter(x => x.komponen === sec.komp && !pMatches.some(p => p.kode === x.kode && p.benahi === x.benahi)) : [];
+
+      let trs = sec.rows.map(r => `
+        <tr>
+          <td><b>${esc(r.kode)}</b> ${esc(r.sas)}</td>
+          <td>${esc(r.prog)}</td>
+          <td>${esc(r.ind).replace(/\n/g,"<br>")}</td>
+          <td>${esc(r.keg).replace(/\n/g,"<br>")}</td>
+        </tr>`).join("");
+
+      pMatches.forEach((pm, pi) => {
+        trs += `<tr class="prio-row">
+          <td><span class="tag-pbd">PRIORITAS PBD (${esc(pm.kode)})</span><br>Peningkatan capaian ${esc(pm.identifikasi)}</td>
+          <td><b>[Benahi Prioritas]</b> ${esc(pm.benahi)}</td>
+          <td>Teratasinya akar masalah (${esc(pm.akar)}) &amp; peningkatan skor indikator ${esc(pm.kode)} menuju kategori Baik (≥ 80,0).</td>
+          <td>${esc(pm.inspirasi)} <i>(Integrasi ARKAS: ${esc(pm.arkas)})</i></td>
+        </tr>`;
+      });
+
+      aMatches.forEach((am) => {
+        trs += `<tr>
+          <td><span class="tag-all">REKON KESELURUHAN (${esc(am.kode)})</span><br>Pembenahan ${esc(am.identifikasi)}</td>
+          <td>${esc(am.benahi)}</td>
+          <td>Tindak lanjut akar masalah (${esc(am.akar)}) secara berkelanjutan selama periode ${esc(m.periode)}.</td>
+          <td>${esc(am.inspirasi)} <i>(ARKAS: ${esc(am.arkas)})</i></td>
+        </tr>`;
+      });
+
+      return `
+        <div class="doc-h3">${esc(sec.komp)} (SNP: ${esc(sec.snp)})</div>
+        <table class="doc-tbl">
+          <thead><tr>
+            <th style="width:23%">Sasaran</th>
+            <th style="width:21%">Program</th>
+            <th style="width:28%">Indikator Keberhasilan</th>
+            <th style="width:28%">Kegiatan</th>
+          </tr></thead>
+          <tbody>${trs}</tbody>
+        </table>`;
+    }).join("");
+  }
+
+  // Helper for Bagan 6.1 priority highlights
+  const prioHighlights = state.prioritas.slice(0, 4).map(p => `${p.kode}: ${p.benahi.slice(0, 58)}${p.benahi.length>58?"...":""}`);
+
+  // Build Complete Document HTML
+  const html = `
+    <!-- ==================== HALAMAN SAMPUL ==================== -->
+    <div class="doc-cover">
+      <img class="logo-pemda" src="${ASSETS.logoPemda}" alt="Logo Pemda">
+      <div class="cov-title">DOKUMEN</div>
+      <div class="cov-title">RENCANA KERJA JANGKA MENENGAH</div>
+      <div class="cov-title">(RKJM 4 TAHUN)</div>
+      <div class="cov-title">Periode : ${esc(m.periode)}</div>
+      <div class="cov-school">${esc(m.nama)}</div>
+      ${ASSETS.logoSekolah ? `<img class="logo-sek" src="${ASSETS.logoSekolah}" alt="Logo Sekolah">` : `<div style="margin:26px auto;width:130px;height:130px;border:1.5px dashed #64748B;display:flex;align-items:center;justify-content:center;font-size:10pt;color:#64748B;font-style:italic">Logo Sekolah<br>(Unggah di Tab 2)</div>`}
+      <div class="cov-inst">
+        DINAS PENDIDIKAN<br>
+        ${esc(m.kab).toUpperCase()}<br>
+        ${esc(m.tahun)}
+      </div>
+    </div>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== KATA PENGANTAR ==================== -->
+    <div class="doc-bab">KATA PENGANTAR</div>
+    <p class="doc-p">Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa atas limpahan rahmat, taufik, dan karunia-Nya sehingga penyusunan Dokumen Rencana Kerja Jangka Menengah (RKJM) ${esc(m.nama)} Kecamatan ${esc(m.kec)} ${esc(m.kab)} periode ${esc(m.periode)} ini dapat diselesaikan dengan baik.</p>
+    <p class="doc-p">Dokumen RKJM ini disusun sebagai pedoman kerja dan arah strategis penyelenggaraan pendidikan selama empat tahun ke depan. Seluruh sasaran, program, indikator keberhasilan, dan kegiatan operasional dalam dokumen ini telah diselaraskan dengan delapan Standar Nasional Pendidikan (SNP), hasil Evaluasi Diri Sekolah (EDS), Perencanaan Berbasis Data (PBD) berdasarkan impor ${state.laporan.length} indikator Rapor Pendidikan (termasuk ${state.prioritas.length} Rekomendasi Prioritas dan ${state.keseluruhan.length} Rekomendasi Keseluruhan), serta kebijakan Kurikulum Merdeka dengan pendekatan Pembelajaran Mendalam (Deep Learning) guna mewujudkan Visi "${esc(m.visiShort)}" dan Delapan Dimensi Profil Lulusan.</p>
+    <p class="doc-p">Penyusunan dokumen RKJM ini dapat terlaksana berkat dukungan, bimbingan, dan kerja sama dari berbagai pihak. Oleh karena itu, kami menyampaikan terima kasih kepada:</p>
+    <ol class="doc-ol">
+      <li>Kepala Dinas Pendidikan ${esc(m.kab)} beserta jajaran atas arahan dan pembinaan kebijakan pendidikan dasar;</li>
+      <li>Pengawas Pembina Sekolah Dasar Kecamatan ${esc(m.kec)} atas bimbingan teknis dan pendampingan penyusunan program sekolah;</li>
+      <li>Ketua dan Pengurus Komite Sekolah serta seluruh orang tua/wali murid ${esc(m.nama)} atas dukungan moril maupun partisipasi aktifnya;</li>
+      <li>Dewan pendidik, tenaga kependidikan, dan Tim Pengembang Sekolah ${esc(m.nama)} atas dedikasi selama proses penyusunan; serta</li>
+      <li>Pemerintah Desa ${esc(m.desa)} dan seluruh pemangku kepentingan masyarakat sekitar yang senantiasa bersinergi demi kemajuan sekolah.</li>
+    </ol>
+    <p class="doc-p">Semoga dokumen ini dapat menjadi acuan nyata dalam meningkatkan mutu layanan pendidikan dan prestasi ${esc(m.nama)}.</p>
+    <div class="doc-sig-wrap">
+      <div class="doc-sig-box">
+        ${esc(m.kec)}, ${esc(m.tgl)}<br>
+        Kepala ${esc(m.nama)},<br><br><br>
+        <b><u>${esc(m.kepsek)}</u></b><br>
+        NIP. ${esc(m.nip)}
+      </div>
+    </div>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== DAFTAR ISI ==================== -->
+    <div class="doc-bab">DAFTAR ISI</div>
+    <table class="doc-toc">
+      <tr><td class="toc-l1">KATA PENGANTAR</td><td class="toc-pg">i</td></tr>
+      <tr><td class="toc-l1">BAB I PENDAHULUAN</td><td class="toc-pg">1</td></tr>
+      <tr><td class="toc-l2">A. Latar Belakang dan Sejarah Berdirinya ${esc(m.nama)}</td><td class="toc-pg">1</td></tr>
+      <tr><td class="toc-l2">B. Manfaat dan Tujuan Penyusunan RKJM</td><td class="toc-pg">1</td></tr>
+      <tr><td class="toc-l2">C. Landasan Hukum</td><td class="toc-pg">2</td></tr>
+      <tr><td class="toc-l1">BAB II VISI, MISI, TUJUAN, DAN RENCANA STRATEGIS SEKOLAH</td><td class="toc-pg">4</td></tr>
+      <tr><td class="toc-l2">A. Visi &amp; B. Misi</td><td class="toc-pg">4</td></tr>
+      <tr><td class="toc-l2">C. Tujuan Sekolah (Jangka Pendek &amp; Jangka Panjang)</td><td class="toc-pg">4</td></tr>
+      <tr><td class="toc-l2">D. Penyelarasan Pembelajaran Mendalam &amp; 8 Dimensi Profil Lulusan</td><td class="toc-pg">6</td></tr>
+      <tr><td class="toc-l2">E. Rencana Strategis</td><td class="toc-pg">7</td></tr>
+      <tr><td class="toc-l1">BAB III PROFIL SEKOLAH (9 KOMPONEN &amp; RINGKASAN RAPOR PENDIDIKAN)</td><td class="toc-pg">9</td></tr>
+      <tr><td class="toc-l1">BAB IV HARAPAN SEKOLAH (2026–2029)</td><td class="toc-pg">13</td></tr>
+      <tr><td class="toc-l1">BAB V ANALISIS LINGKUNGAN SEKOLAH &amp; INTEGRASI RAPOR PENDIDIKAN</td><td class="toc-pg">16</td></tr>
+      <tr><td class="toc-l2">A. Analisis Lingkungan Internal &amp; Tabel IFAS</td><td class="toc-pg">16</td></tr>
+      <tr><td class="toc-l2">B. Analisis Lingkungan Eksternal &amp; Tabel EFAS</td><td class="toc-pg">17</td></tr>
+      <tr><td class="toc-l2">C. Matriks Strategi Kombinasi SWOT (SO, ST, WO, WT)</td><td class="toc-pg">18</td></tr>
+      <tr><td class="toc-l2">D. Analisis Kondisi Saat Ini &amp; E. Kondisi Masa Datang (8 SNP)</td><td class="toc-pg">19</td></tr>
+      ${optPrio ? `<tr><td class="toc-l2">F. Rekomendasi Prioritas Rapor Pendidikan (Sheet 2.2)</td><td class="toc-pg">20</td></tr>` : ""}
+      ${optAll  ? `<tr><td class="toc-l2">G. Rekomendasi Keseluruhan Rapor Pendidikan (Sheet 2.1)</td><td class="toc-pg">22</td></tr>` : ""}
+      <tr><td class="toc-l2">H. Matriks Program dan Kegiatan Strategis (4 Tahun: ${esc(m.periode)})</td><td class="toc-pg">24</td></tr>
+      <tr><td class="toc-l2">I. Monitoring dan Evaluasi (MONEV)</td><td class="toc-pg">26</td></tr>
+      <tr><td class="toc-l1">BAB VI PROGRAM STRATEGIS</td><td class="toc-pg">27</td></tr>
+      <tr><td class="toc-l2">A. Bagan Program Strategis</td><td class="toc-pg">27</td></tr>
+      <tr><td class="toc-l2">B. Matriks Program Strategis 9 Komponen (Terintegrasi PBD)</td><td class="toc-pg">29</td></tr>
+      <tr><td class="toc-l1">BAB VII PENUTUP</td><td class="toc-pg">34</td></tr>
+    </table>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB I ==================== -->
+    <div class="doc-bab">BAB I<br>PENDAHULUAN</div>
+    <div class="doc-h2">A. Latar Belakang dan Sejarah Berdirinya ${esc(m.nama)}</div>
+    <p class="doc-p">${esc(m.nama)} didirikan pada tahun ${esc(m.berdiri)} berlokasi di ${esc(m.alamat)}, Desa ${esc(m.desa)}, Kecamatan ${esc(m.kec)}, ${esc(m.kab)}. Satuan pendidikan ini didirikan dalam upaya menyediakan layanan pendidikan dasar bermutu bagi masyarakat di sekitar Desa ${esc(m.desa)}.</p>
+    <p class="doc-p">Dari tahun ke tahun ${esc(m.nama)} senantiasa mengalami perkembangan kualitas maupun kuantitas, tercermin dari status akreditasi terakhir bernilai ${esc(m.akred)}, prestasi akademik dan nonakademik peserta didik pada tingkat kecamatan hingga kabupaten, serta peningkatan layanan pembelajaran. Sejalan dengan implementasi Kurikulum Merdeka berpendekatan Pembelajaran Mendalam (Deep Learning) dan Perencanaan Berbasis Data (PBD) Rapor Pendidikan, sekolah menyusun RKJM periode ${esc(m.periode)} agar seluruh program pengembangan sekolah terlaksana secara terarah, terukur, dan berkelanjutan.</p>
+
+    <div class="doc-h2">B. Manfaat dan Tujuan Penyusunan RKJM</div>
+    <p class="doc-p">RKJM berfungsi sebagai pedoman kerja pengembangan mutu sekolah selama empat tahun, dasar monitoring dan evaluasi berkala, serta acuan pengajuan sumber daya pendidikan. Penyusunan RKJM dilakukan secara terintegrasi, multi-tahun, dimutakhirkan tiap tahun berdasarkan Rapor Pendidikan terkini, multi-sumber, partisipatif, dan akuntabel.</p>
+
+    <div class="doc-h2">C. Landasan Hukum</div>
+    <ol class="doc-ol">
+      <li>Undang-Undang Nomor 17 Tahun 2003 tentang Keuangan Negara;</li>
+      <li>Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional;</li>
+      <li>Undang-Undang Nomor 14 Tahun 2005 tentang Guru dan Dosen;</li>
+      <li>Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah sebagaimana telah diubah terakhir dengan UU Nomor 6 Tahun 2023;</li>
+      <li>Undang-Undang Nomor 59 Tahun 2024 tentang RPJPN Tahun 2025–2045;</li>
+      <li>Peraturan Pemerintah Nomor 47 Tahun 2008 tentang Wajib Belajar;</li>
+      <li>Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan sebagaimana telah diubah dengan PP Nomor 4 Tahun 2022;</li>
+      <li>Peraturan Presiden Nomor 87 Tahun 2017 tentang Penguatan Pendidikan Karakter, Nomor 188 Tahun 2024 tentang Kemendikdasmen, dan Nomor 12 Tahun 2025 tentang RPJMN 2025–2029;</li>
+      <li>Permendikbudristek Nomor 21 Tahun 2022 tentang Standar Penilaian Pendidikan, Nomor 46 Tahun 2023 tentang Pencegahan dan Penanganan Kekerasan (TPPK), serta Nomor 12 Tahun 2024 jo. Permendikdasmen Nomor 13 Tahun 2025 tentang Kurikulum;</li>
+      <li>Permendikdasmen Nomor 3 Tahun 2025 tentang SPMB, Nomor 9 Tahun 2025 tentang Tes Kemampuan Akademik (TKA), Nomor 10 Tahun 2025 tentang SKL, Nomor 11 Tahun 2025 tentang Beban Kerja Guru, Nomor 12 Tahun 2025 tentang Standar Isi, Nomor 26 Tahun 2025 tentang Standar Pengelolaan, dan Nomor 1 Tahun 2026 tentang Standar Proses;</li>
+      <li>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran.</li>
+    </ol>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB II ==================== -->
+    <div class="doc-bab">BAB II<br>VISI, MISI, TUJUAN, DAN RENCANA STRATEGIS SEKOLAH</div>
+    <div class="doc-h2">A. Visi</div>
+    <p class="doc-p">Visi ${esc(m.nama)} Kecamatan ${esc(m.kec)} ${esc(m.kab)} adalah mewujudkan lingkungan sekolah yang:</p>
+    <div class="doc-visi">
+      <div class="v1">“ ${esc(m.visiShort)} ”</div>
+      <div class="v2">( ${esc(m.visiLong)} )</div>
+    </div>
+
+    <div class="doc-h2">B. Misi</div>
+    <ol class="doc-ol">
+      <li>Menghasilkan peserta didik yang beriman dan bertakwa kepada Tuhan Yang Maha Esa serta berakhlak mulia;</li>
+      <li>Mempersiapkan peserta didik yang memiliki komitmen untuk menjaga kesehatan serta mewujudkan kebersihan, ketertiban, dan keindahan dalam kehidupan sehari-hari;</li>
+      <li>Meningkatkan sikap peserta didik agar senantiasa jujur, disiplin, dan bertanggung jawab sehingga mampu meraih prestasi, giat belajar, dan bernalar kritis; serta</li>
+      <li>Menumbuhkan kemampuan peserta didik untuk berinovasi, berinisiatif, berkomunikasi sosial secara santun dan efektif, sadar aturan, dan berkompetisi sehat.</li>
+    </ol>
+
+    <div class="doc-h2">C. Tujuan &amp; Penyelarasan Deep Learning serta Delapan Dimensi Profil Lulusan</div>
+    <p class="doc-p">Seluruh tujuan jangka pendek (1 tahun) dan jangka panjang (3–5 tahun) ${esc(m.nama)} diarahkan untuk mengoperasionalkan <b>3 Prinsip Pembelajaran Mendalam</b> (berkesadaran, bermakna, menggembirakan), <b>3 Pengalaman Belajar</b> (memahami, mengaplikasi, merefleksi), dan <b>4 Kerangka Pembelajaran</b> (praktik pedagogis, kemitraan pembelajaran, lingkungan pembelajaran, dan pemanfaatan digital) guna mewujudkan <b>Delapan Dimensi Profil Lulusan</b> sesuai Permendikdasmen Nomor 10 Tahun 2025 (Keimanan &amp; Ketakwaan kepada Tuhan YME, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, dan Komunikasi) serta menaikkan capaian Rapor Pendidikan menuju kategori Baik/Unggul (≥ ${targetLitNum},0).</p>
+
+    <div class="doc-h2">D. Rencana Strategis (${esc(m.periode)})</div>
+    <ol class="doc-ol">
+      <li>Memiliki Kurikulum Satuan Pendidikan (KSP), ATP, dan modul ajar berdiferensiasi berbasis Pembelajaran Mendalam (Deep Learning);</li>
+      <li>Melaksanakan asesmen formatif-sumatif autentik serta pendampingan Tes Kemampuan Akademik (TKA) kelas VI;</li>
+      <li>Menyiapkan penyelenggaraan Bahasa Inggris wajib kelas III (mulai TA 2027/2028) serta pilihan Koding dan Kecerdasan Artifisial (KKA) kelas V–VI;</li>
+      <li>Melaksanakan kegiatan kokurikuler lintas disiplin dan pembiasaan Tujuh Kebiasaan Anak Indonesia Hebat (7 KAIH);</li>
+      <li>Menindaklanjuti seluruh ${state.prioritas.length} Rekomendasi Prioritas dan ${state.keseluruhan.length} Rekomendasi Keseluruhan Rapor Pendidikan melalui RKT dan RKAS/ARKAS berbasis PBD;</li>
+      <li>Mewujudkan sekolah ramah anak, bebas kekerasan (TPPK), sanitasi higienis sesuai rasio, sarana TIK memadai, serta kemitraan aktif bersama Komite Sekolah dan masyarakat.</li>
+    </ol>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB III ==================== -->
+    <div class="doc-bab">BAB III<br>PROFIL SEKOLAH</div>
+    <p class="doc-p">Profil sekolah menyajikan gambaran faktual kondisi ${esc(m.nama)} pada sembilan komponen pengembangan sekolah yang telah dimutakhirkan dengan capaian Rapor Pendidikan terbaru (rata-rata skor indikator: <b>${fmtNum(avgLap)}</b>):</p>
+    <ol class="doc-ol">
+      <li><b>Kurikulum dan Pembelajaran:</b> KSP berbasis Kurikulum Merdeka dan Deep Learning sedang disempurnakan; capaian Literasi Rapor Pendidikan sebesar <b>${litTxt}</b>, Numerasi <b>${numTxt}</b>, Kualitas Pembelajaran <b>${kpTxt}</b>, dan Karakter <b>${fmtInd(kar, "Sedang (Turun)")}</b>; rasio buku teks dan pemanfaatan perpustakaan terus ditingkatkan.</li>
+      <li><b>Administrasi dan Manajemen Sekolah:</b> Program kerja, laporan akhir tahun, dan perencanaan PBD telah berjalan; sistem kearsipan digital dan kelengkapan administrasi tata usaha perlu terus diperkuat.</li>
+      <li><b>Organisasi dan Kelembagaan:</b> Struktur organisasi lengkap, tata tertib sekolah berjalan, dan kemitraan dengan Puskesmas, Polsek/Babinsa, serta Perpustakaan Daerah telah terjalin baik.</li>
+      <li><b>Sarana dan Prasarana:</b> Lahan dan bangunan utama memadai (80% perabot baik), namun ketersediaan perangkat TIK terbatas (<b>${m.chrome} unit Chromebook</b>), ruang perpustakaan/multimedia belum representatif, dan rasio toilet murid putri belum mencapai 1:40.</li>
+      <li><b>Ketenagaan:</b> Sebanyak <b>${m.s1}%</b> guru berkualifikasi S1/D-IV dan <b>${m.serdik}%</b> telah tersertifikasi pendidik; capaian Pengalaman Pelatihan PTK pada Rapor Pendidikan sebesar <b>${fmtInd(ptk, "[Lengkapi dari Excel Rapor 2025]")}</b> sehingga penguatan Kombel internal, Ruang GTK, dan PMKKA menjadi prioritas.</li>
+      <li><b>Pembiayaan dan Pendanaan:</b> Bersumber dari Dana BOSP/ARKAS (transparan dan tepat waktu) serta partisipasi sukarela tidak mengikat; proporsi belanja peningkatan mutu dan usulan PIP terus dioptimalkan.</li>
+      <li><b>Peserta Didik:</b> SPMB terlaksana tertib tanpa tes calistung, kehadiran &gt;90%, kelulusan 100%, angka putus sekolah 0%, prestasi Pramuka &amp; olahraga tradisional tingkat kecamatan/kabupaten, dan layanan inklusivitas terus diperkuat.</li>
+      <li><b>Peran Serta Masyarakat:</b> Komite Sekolah mendukung fungsi pertimbangan, pengontrol, penghubung, dan fasilitator; pelibatan orang tua dalam perencanaan dan parenting gawai bijak perlu ditingkatkan.</li>
+      <li><b>Lingkungan dan Budaya Sekolah:</b> Iklim Keamanan pada Rapor Pendidikan mencapai <b>${fmtInd(amn, "Sedang (Naik)")}</b>; penguatan TPPK, pembangunan pagar pengaman, dan penataan taman sekolah menjadi fokus pengembangan.</li>
+    </ol>
+
+    ${optBab3 ? `
+      <div class="doc-h2">Ringkasan Capaian Rapor Pendidikan Sekolah (Hasil Impor Otomatis)</div>
+      <table class="doc-tbl">
+        <thead><tr>
+          <th style="width:8%">Kode</th>
+          <th style="width:32%">Indikator Rapor Pendidikan</th>
+          <th style="width:10%">Skor Kini</th>
+          <th style="width:10%">Skor Lalu</th>
+          <th style="width:9%">Delta</th>
+          <th style="width:10%">Label</th>
+          <th style="width:21%">Komponen RKJM</th>
+        </tr></thead>
+        <tbody>
+          ${state.laporan.map(r => {
+            const d = parseFloat(r.skorKini) - parseFloat(r.skorLalu);
+            const dStr = isNaN(d) ? esc(r.tren || "-") : (d >= 0 ? "+" : "") + fmtNum(d);
+            const isPrio = r.label !== "Baik" || (!isNaN(parseFloat(r.skorKini)) && parseFloat(r.skorKini) < 70);
+            return `<tr class="${isPrio ? "prio-row" : ""}">
+              <td class="c"><b>${esc(r.kode)}</b></td>
+              <td>${esc(r.nama)}</td>
+              <td class="c"><b>${fmtNum(r.skorKini)}</b></td>
+              <td class="c">${fmtNum(r.skorLalu)}</td>
+              <td class="c">${dStr}</td>
+              <td class="c"><b>${esc(r.label)}</b></td>
+              <td>${esc(r.komponen)}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>` : ""}
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB IV ==================== -->
+    <div class="doc-bab">BAB IV<br>HARAPAN SEKOLAH</div>
+    <p class="doc-p">Berdasarkan potret kondisi nyata dan hasil Rapor Pendidikan pada Bab III, ${esc(m.nama)} menetapkan harapan pengembangan selama empat tahun (${esc(m.periode)}) sebagai berikut:</p>
+    <ol class="doc-ol">
+      <li><b>Kurikulum dan Pembelajaran:</b> Dokumen KSP berpendekatan Deep Learning mutakhir; minimal 85% guru menerapkan Pembelajaran Mendalam dan asesmen autentik; skor Literasi dan Numerasi meningkat mencapai <b>≥ ${optBab4 ? targetLitNum : 80},0 (Baik/Hijau)</b>; rasio buku 1:1; serta kesiapan penuh Bahasa Inggris kelas III (TA 2027/2028) dan pilihan KKA kelas V–VI.</li>
+      <li><b>Administrasi dan Manajemen:</b> Administrasi guru, tata usaha, RKT, dan RKAS berbasis data (PBD) tersusun lengkap, tepat waktu, dan terdokumentasi digital.</li>
+      <li><b>Organisasi dan Kelembagaan:</b> Peraturan Akademik ditegakkan konsisten, kehadiran PTK ≥ 95%, dan kemitraan aktif dengan minimal 3 instansi mitra terjaga berkelanjutan.</li>
+      <li><b>Sarana dan Prasarana:</b> Minimal 85% ruang dan perabot dalam kondisi baik, perangkat TIK (Chromebook/PID) bertambah bertahap, jaringan internet stabil, ruang perpustakaan/multimedia tersedia, dan toilet memenuhi rasio ideal (1:40 putri, 1:60 putra).</li>
+      <li><b>Ketenagaan:</b> 100% guru berkualifikasi S1/D-IV, ≥ 90% tersertifikasi, 100% cakap TIK, Kombel internal berjalan rutin minimal 2x/bulan, dan 100% guru memenuhi beban kerja 37,5 jam/minggu sesuai Permendikdasmen Nomor 11 Tahun 2025.</li>
+      <li><b>Pembiayaan dan Pendanaan:</b> Pengelolaan BOSP melalui ARKAS 100% transparan dan bebas temuan (WTP), alokasi peningkatan mutu meningkat, usulan PIP optimal, dan kemitraan CSR non-mengikat terjalin.</li>
+      <li><b>Peserta Didik:</b> SPMB 100% tanpa tes calistung (Permendikdasmen 3/2025), kehadiran ≥ 98%, kelulusan 100%, putus sekolah 0%, lulusan lanjut SMP ≥ 95%, prestasi menembus kabupaten/provinsi, dan seluruh murid kelas VI siap mengikuti TKA.</li>
+      <li><b>Peran Serta Masyarakat:</b> Komite Sekolah optimal menjalankan empat fungsinya, rapat orang tua dan kelas parenting gawai bijak rutin terlaksana, dan kepuasan masyarakat &gt; 85%.</li>
+      <li><b>Lingkungan dan Budaya Sekolah:</b> Pagar dan taman sekolah terbangun, Tim TPPK aktif mewujudkan Sekolah Ramah Anak dengan kasus kekerasan 0, serta budaya PHBS dan 7 KAIH mengakar kuat.</li>
+    </ol>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB V ==================== -->
+    <div class="doc-bab">BAB V<br>ANALISIS LINGKUNGAN SEKOLAH &amp; INTEGRASI RAPOR PENDIDIKAN</div>
+
+    <div class="doc-h2">A. Analisis Lingkungan Internal &amp; Tabel IFAS (Otomatis dari Rapor Pendidikan)</div>
+    <p class="doc-p-noindent"><b>Kekuatan Utama (Strengths):</b> Kualifikasi guru (${m.s1}% S1, ${m.serdik}% tersertifikasi), budaya 5S/ibadah, prestasi Pramuka &amp; olahraga tradisional${optSwot && baikList.length ? `, serta ${baikList.length} indikator Rapor Pendidikan berkategori <b>Baik</b> (tertinggi: ${baikList.slice(0,3).map(x=>`${x.kode} ${x.nama} [${fmtInd(x, x.label)}]`).join(", ")})` : ""}.</p>
+    <p class="doc-p-noindent"><b>Kelemahan Utama (Weaknesses):</b> Keterbatasan Chromebook (${m.chrome} unit), sanitasi murid putri dan perpustakaan belum ideal${optSwot && lemahList.length ? `, serta ${lemahList.length} indikator Rapor Pendidikan yang masih perlu pembenahan prioritas (${lemahList.slice(0,4).map(x=>`${x.kode} ${x.nama} [${fmtInd(x, x.label)}]`).join(", ")})` : ""}.</p>
+
+    <table class="doc-tbl">
+      <thead><tr>
+        <th style="width:6%">No</th><th style="width:36%">Faktor Strategis Internal</th><th style="width:15%">Kategori</th>
+        <th style="width:9%">Bobot</th><th style="width:8%">Rating</th><th style="width:8%">Skor</th><th style="width:18%">Bukti / Catatan</th>
+      </tr></thead>
+      <tbody>
+        ${ifasRows.map((x, i) => `<tr>
+          <td class="c">${i+1}</td><td>${esc(x.f)}</td><td class="c">${esc(x.k)}</td>
+          <td class="c">${x.b.toFixed(2).replace(".",",")}</td><td class="c">${x.r}</td>
+          <td class="c"><b>${(x.b*x.r).toFixed(2).replace(".",",")}</b></td><td>${esc(x.c)}</td>
+        </tr>`).join("")}
+        <tr class="grp"><td colspan="3" style="text-align:right">JUMLAH TOTAL IFAS</td><td class="c">1,00</td><td></td><td class="c">${ifasTotal.toFixed(2).replace(".",",")}</td><td>${ifasTotal >= 2.5 ? "Posisi Internal Kuat (≥2,50)" : "Perlu Pembenahan Internal"}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-h2">B. Analisis Lingkungan Eksternal &amp; Tabel EFAS</div>
+    <table class="doc-tbl">
+      <thead><tr>
+        <th style="width:6%">No</th><th style="width:36%">Faktor Strategis Eksternal</th><th style="width:15%">Kategori</th>
+        <th style="width:9%">Bobot</th><th style="width:8%">Rating</th><th style="width:8%">Skor</th><th style="width:18%">Dampak Strategis</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Dukungan Kemitraan Komite, Puskesmas &amp; Perpusda</td><td class="c">Peluang (O)</td><td class="c">0,20</td><td class="c">4</td><td class="c"><b>0,80</b></td><td>Kemitraan rutin berjalan</td></tr>
+        <tr><td class="c">2</td><td>Akses Gratis Ruang GTK, Pelatihan PMKKA &amp; KKG Gugus</td><td class="c">Peluang (O)</td><td class="c">0,20</td><td class="c">3</td><td class="c"><b>0,60</b></td><td>Akselerasi Deep Learning</td></tr>
+        <tr><td class="c">3</td><td>Fleksibilitas Anggaran BOSP Berbasis PBD</td><td class="c">Peluang (O)</td><td class="c">0,15</td><td class="c">3</td><td class="c"><b>0,45</b></td><td>Dukung belanja mutu</td></tr>
+        <tr><td class="c">4</td><td>Pengaruh Gawai Tanpa Pengawasan di Rumah</td><td class="c">Ancaman (T)</td><td class="c">0,15</td><td class="c">2</td><td class="c"><b>0,30</b></td><td>Perlu kelas parenting</td></tr>
+        <tr><td class="c">5</td><td>Persaingan Daya Tarik SPMB Satuan Pendidikan Sekitar</td><td class="c">Ancaman (T)</td><td class="c">0,15</td><td class="c">2</td><td class="c"><b>0,30</b></td><td>Penguatan citra &amp; prestasi</td></tr>
+        <tr><td class="c">6</td><td>Risiko Perundungan Luar &amp; Kondisi Sosio-Ekonomi</td><td class="c">Ancaman (T)</td><td class="c">0,15</td><td class="c">2</td><td class="c"><b>0,30</b></td><td>Penguatan TPPK &amp; PIP</td></tr>
+        <tr class="grp"><td colspan="3" style="text-align:right">JUMLAH TOTAL EFAS</td><td class="c">1,00</td><td></td><td class="c">2,75</td><td>Respons Eksternal Baik</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-h2">C. Matriks Strategi Kombinasi SWOT (Terintegrasi Rekomendasi Prioritas)</div>
+    <table class="doc-tbl">
+      <thead><tr>
+        <th style="width:26%">FAKTOR</th>
+        <th style="width:37%">STRENGTHS (S): ${m.s1}% S1/${m.serdik}% Serdik • ${baikList.length} Indikator Baik • Budaya 5S</th>
+        <th style="width:37%">WEAKNESSES (W): ${lemahList.length} Indikator Perlu Benahi • ${m.chrome} Chromebook • Sanitasi Putri</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="background:#F1F5F9"><b>OPPORTUNITIES (O):</b><br>- Dukungan Komite &amp; Mitra UKS<br>- Ruang GTK, PMKKA &amp; KKG<br>- Fleksibilitas BOSP Berbasis PBD</td>
+          <td><b>STRATEGI SO:</b><br>1. Gerakan Sekolah Literasi–Numerasi menyenangkan &amp; simulasi TKA kelas VI.<br>2. Gelar Karya Kokurikuler Penguatan 8 Dimensi Profil Lulusan &amp; 7 KAIH bersama Komite.</td>
+          <td><b>STRATEGI WO (Prioritas PBD):</b><br>${state.prioritas.slice(0,2).map((p,i)=>`${i+1}. [${esc(p.kode)}] ${esc(p.benahi)}`).join("<br>") || "1. Pengadaan alat peraga & Chromebook via BOSP.<br>2. Intensifikasi Kombel internal & PMKKA."}</td>
+        </tr>
+        <tr>
+          <td style="background:#F1F5F9"><b>THREATS (T):</b><br>- Dampak Gawai di Rumah<br>- Persaingan SPMB Sekitar<br>- Perundungan &amp; Sosio-Ekonomi</td>
+          <td><b>STRATEGI ST:</b><br>1. Penguatan Tim TPPK &amp; kelas parenting pendampingan gawai bijak.<br>2. Publikasi prestasi murid &amp; keunggulan sekolah untuk daya tarik SPMB.</td>
+          <td><b>STRATEGI WT:</b><br>1. Rehabilitasi toilet sesuai rasio, pembangunan pagar &amp; penataan taman ramah anak.<br>2. Optimalisasi usulan PIP murid kurang mampu &amp; layanan BK terpadu.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    ${optPrio ? `
+      <div class="doc-h2">F. Rekomendasi Prioritas Rapor Pendidikan (Sheet 2.2 — Prioritas Pembenahan PBD)</div>
+      <p class="doc-p">Berikut daftar ${state.prioritas.length} Rekomendasi Prioritas hasil impor Rapor Pendidikan yang menjadi fokus utama intervensi pada RKJM, RKT, dan RKAS/ARKAS periode ${esc(m.periode)}:</p>
+      <table class="doc-tbl">
+        <thead><tr>
+          <th style="width:5%">No</th>
+          <th style="width:19%">Identifikasi (Prioritas)</th>
+          <th style="width:17%">Akar Masalah</th>
+          <th style="width:22%">Kegiatan Benahi</th>
+          <th style="width:24%">Inspirasi Kegiatan Benahi</th>
+          <th style="width:13%">Komponen &amp; ARKAS</th>
+        </tr></thead>
+        <tbody>
+          ${state.prioritas.map((p, i) => `<tr class="prio-row">
+            <td class="c">${i+1}</td>
+            <td><b>${esc(p.identifikasi)}</b></td>
+            <td>${esc(p.akar)}</td>
+            <td>${esc(p.benahi)}</td>
+            <td>${esc(p.inspirasi)}</td>
+            <td class="c">${esc(p.komponen)}<br><b>ARKAS: ${esc(p.arkas)}</b></td>
+          </tr>`).join("")}
+        </tbody>
+      </table>` : ""}
+
+    ${optAll ? `
+      <div class="doc-h2">G. Rekomendasi Keseluruhan Rapor Pendidikan (Sheet 2.1 — Pembenahan Menyeluruh)</div>
+      <p class="doc-p">Seluruh ${state.keseluruhan.length} rekomendasi pembenahan menyeluruh dari lembar kerja 2.1 Rapor Pendidikan diintegrasikan ke dalam peta jalan 4 tahun (${esc(m.periode)}) sebagai berikut:</p>
+      <table class="doc-tbl">
+        <thead><tr>
+          <th style="width:5%">No</th>
+          <th style="width:20%">Identifikasi</th>
+          <th style="width:18%">Akar Masalah</th>
+          <th style="width:24%">Kegiatan Benahi</th>
+          <th style="width:21%">Inspirasi Kegiatan</th>
+          <th style="width:12%">Komponen RKJM</th>
+        </tr></thead>
+        <tbody>
+          ${state.keseluruhan.map((a, i) => `<tr>
+            <td class="c">${i+1}</td>
+            <td><b>${esc(a.identifikasi)}</b></td>
+            <td>${esc(a.akar)}</td>
+            <td>${esc(a.benahi)}</td>
+            <td>${esc(a.inspirasi)}</td>
+            <td>${esc(a.komponen)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>` : ""}
+
+    <div class="doc-h2">H. Matriks Program dan Kegiatan Strategis (4 Tahun: ${esc(m.periode)})</div>
+    <p class="doc-p-noindent">Keterangan: T1–T4 merupakan tahun ke-1 hingga tahun ke-4 periode ${esc(m.periode)}. Baris berarsir merupakan program <b>Prioritas PBD</b> dari Rapor Pendidikan.</p>
+    <table class="doc-tbl">
+      <thead><tr>
+        <th style="width:6%">No</th><th style="width:18%">SNP &amp; Kode Rapor</th><th style="width:28%">Program &amp; Kegiatan Benahi</th>
+        <th style="width:22%">Target Keberhasilan</th><th style="width:4%">T1</th><th style="width:4%">T2</th><th style="width:4%">T3</th><th style="width:4%">T4</th><th style="width:10%">Sumber</th>
+      </tr></thead>
+      <tbody>
+        ${state.prioritas.map((p, i) => `<tr class="prio-row">
+          <td class="c">P.${i+1}</td>
+          <td><b>${esc(inferSNP(p.kode, p.komponen))}</b><br><span class="tag-pbd">PRIORITAS ${esc(p.kode)}</span></td>
+          <td><b>${esc(p.benahi)}</b><br>${esc(p.inspirasi)}</td>
+          <td>Peningkatan capaian ${esc(p.kode)} menuju kategori Baik (≥ 80,0) &amp; tuntas akar masalah</td>
+          <td class="c">v</td><td class="c">v</td><td class="c">v</td><td class="c">v</td>
+          <td class="c">${p.arkas==="Ya"?"BOSP / ARKAS":"Non-Biaya"}</td>
+        </tr>`).join("")}
+        ${state.keseluruhan.filter(a => !state.prioritas.some(p => p.kode === a.kode)).map((a, i) => `<tr>
+          <td class="c">K.${i+1}</td>
+          <td><b>${esc(inferSNP(a.kode, a.komponen))}</b><br><span class="tag-all">REKON ${esc(a.kode)}</span></td>
+          <td><b>${esc(a.benahi)}</b><br>${esc(a.inspirasi)}</td>
+          <td>Penguatan berkelanjutan indikator ${esc(a.kode)} pada periode ${esc(m.periode)}</td>
+          <td class="c">v</td><td class="c">v</td><td class="c">v</td><td class="c">v</td>
+          <td class="c">${a.arkas==="Ya"?"BOSP / Mitra":"Non-Biaya"}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+
+    <div class="doc-h2">I. Monitoring dan Evaluasi (MONEV)</div>
+    <p class="doc-p">Monitoring dan evaluasi dilaksanakan secara internal (Kepala Sekolah &amp; Tim Pengembang Sekolah) dan eksternal (Pengawas Pembina &amp; Komite Sekolah) minimal 2 kali per tahun untuk mengukur ketercapaian 8 SNP, implementasi Pembelajaran Mendalam, tindak lanjut Rekomendasi Prioritas &amp; Keseluruhan Rapor Pendidikan, akuntabilitas ARKAS/BOSP, serta hasil TKA kelas VI.</p>
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB VI ==================== -->
+    <div class="doc-bab">BAB VI<br>PROGRAM STRATEGIS</div>
+    <div class="doc-h2">A. Bagan Program Strategis (${esc(m.periode)})</div>
+    <div class="bagan-wrap">
+      <div class="bagan-hdr">
+        <div style="font-size:10.5pt">BAGAN PROGRAM STRATEGIS RKJM PERIODE ${esc(m.periode)}</div>
+        <div style="font-size:8pt">${esc(m.nama)} — KURIKULUM MERDEKA PENDEKATAN DEEP LEARNING &amp; INTEGRASI RAPOR PENDIDIKAN</div>
+      </div>
+      <div class="bagan-arrow">↓</div>
+      <div class="bagan-box">
+        <div class="bagan-box-h">LANDASAN PERENCANAAN &amp; HASIL IMPOR RAPOR PENDIDIKAN (PBD)</div>
+        <div class="bagan-3col">
+          <div class="bagan-mini"><b>Visi "${esc(m.visiShort)}"</b><br>${esc(m.visiLong)}</div>
+          <div class="bagan-mini"><b>Regulasi 2025–2026</b><br>Permendikdasmen No. 3, 9, 10, 11, 12, 13, 26/2025; No. 1/2026; BSKAP 046/2025</div>
+          <div class="bagan-mini"><b>Data Rapor Pendidikan</b><br>Status: <b>${isNaN(avgLap) ? "Poster Rapor 2025" : "Rata-rata " + fmtNum(avgLap)}</b> | ${state.prioritas.length} Rekon Prioritas | ${state.keseluruhan.length} Rekon Keseluruhan</div>
+        </div>
+      </div>
+      <div class="bagan-arrow">↓</div>
+      <div class="bagan-box">
+        <div class="bagan-box-h">KERANGKA PENDEKATAN PEMBELAJARAN MENDALAM (DEEP LEARNING)</div>
+        <div class="bagan-3col">
+          <div class="bagan-mini"><b>3 Prinsip Pembelajaran</b><br>1. Berkesadaran (Mindful)<br>2. Bermakna (Meaningful)<br>3. Menggembirakan (Joyful)</div>
+          <div class="bagan-mini"><b>3 Pengalaman Belajar</b><br>1. Memahami (Konseptual)<br>2. Mengaplikasi (Kontekstual)<br>3. Merefleksi (Regulasi Diri)</div>
+          <div class="bagan-mini"><b>4 Kerangka Pembelajaran</b><br>1. Praktik Pedagogis • 2. Kemitraan<br>3. Lingkungan Belajar • 4. Digital</div>
+        </div>
+      </div>
+      <div class="bagan-arrow">↓</div>
+      <div class="bagan-2col">
+        <div class="bagan-card">
+          <div class="bagan-card-h">I. BIDANG KURIKULUM, PEMBELAJARAN &amp; KESISWAAN</div>
+          <div class="bagan-card-sub">Komponen 1 &amp; 7 | SNP: SKL, Isi, Proses, Penilaian</div>
+          <div class="bagan-card-b"><ul>
+            <li>KSP Deep Learning, modul ajar berdiferensiasi &amp; asesmen autentik</li>
+            <li>Literasi (${litTxt}), Numerasi (${numTxt}) &amp; Simulasi TKA Kls VI</li>
+            <li>Kokurikuler 8 Dimensi Profil Lulusan &amp; 7 KAIH</li>
+            <li>Kesiapan B. Inggris (Kls III) &amp; KKA (Kls V–VI), SPMB tanpa calistung</li>
+          </ul></div>
+        </div>
+        <div class="bagan-card">
+          <div class="bagan-card-h">II. BIDANG TATA KELOLA, SDM &amp; PEMBIAYAAN</div>
+          <div class="bagan-card-sub">Komponen 2, 3, 5 &amp; 6 | SNP: PTK, Pengelolaan, Pembiayaan</div>
+          <div class="bagan-card-b"><ul>
+            <li>Digitalisasi administrasi, RKT/RKAS PBD &amp; BOSP/ARKAS WTP</li>
+            <li>Kombel internal (2x/bln), Ruang GTK, pelatihan PMKKA &amp; PPG</li>
+            <li>Pemenuhan beban kerja guru 37,5 jam/mgg (Permendikdasmen 11/2025)</li>
+            <li>Optimalisasi usulan PIP &amp; disiplin/Peraturan Akademik</li>
+          </ul></div>
+        </div>
+        <div class="bagan-card">
+          <div class="bagan-card-h">III. BIDANG SARANA PRASARANA &amp; BUDAYA SEKOLAH</div>
+          <div class="bagan-card-sub">Komponen 4 &amp; 9 | SNP: Sarpras, Pengelolaan</div>
+          <div class="bagan-card-b"><ul>
+            <li>Pemeliharaan kelas/perabot/Mushola &amp; penambahan Chromebook/PID</li>
+            <li>Revitalisasi toilet ideal (1:40 Pi, 1:60 Pa) &amp; air bersih 100%</li>
+            <li>Pembangunan pagar sekolah &amp; penataan taman hijau</li>
+            <li>Penguatan Tim TPPK, Sekolah Ramah Anak &amp; pembiasaan PHBS</li>
+          </ul></div>
+        </div>
+        <div class="bagan-card">
+          <div class="bagan-card-h">IV. BIDANG PERAN SERTA MASYARAKAT &amp; FOKUS PRIORITAS PBD</div>
+          <div class="bagan-card-sub">Komponen 8 &amp; Sorotan Rekomendasi Prioritas (Sheet 2.2)</div>
+          <div class="bagan-card-b"><ul>
+            <li>Revitalisasi Komite, Kelas Parenting gawai bijak &amp; MoU UKS/Polsek/Perpusda</li>
+            ${optBagan && prioHighlights.length ? prioHighlights.map(h => `<li><b>[PBD]</b> ${esc(h)}</li>`).join("") : "<li>Kolaborasi CSR non-mengikat &amp; publikasi prestasi sekolah</li>"}
+          </ul></div>
+        </div>
+      </div>
+      <div class="bagan-arrow">↓</div>
+      <div class="bagan-box">
+        <div class="bagan-box-h">MONEV BERKELANJUTAN (2x/TAHUN) → MUARA: DELAPAN DIMENSI PROFIL LULUSAN (PERMENDIKDASMEN 10/2025)</div>
+        <div style="padding:5px;text-align:center;font-weight:700;font-size:7.6pt">
+          1. Keimanan &amp; Ketakwaan • 2. Kewargaan • 3. Penalaran Kritis • 4. Kreativitas • 5. Kolaborasi • 6. Kemandirian • 7. Kesehatan • 8. Komunikasi
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-page-break"></div>
+
+    <div class="doc-h2">B. Matriks Program Strategis 9 Komponen (Terintegrasi Rekon Prioritas &amp; Keseluruhan)</div>
+    <p class="doc-p">Matriks di bawah ini menggabungkan program inti RKJM dengan seluruh poin hasil impor <b>Rekomendasi Prioritas (Sheet 2.2)</b> dan <b>Rekomendasi Keseluruhan (Sheet 2.1)</b> Rapor Pendidikan yang dipetakan otomatis ke sembilan komponen sekolah:</p>
+    ${renderBab6Matrices()}
+
+    <div class="doc-page-break"></div>
+
+    <!-- ==================== BAB VII ==================== -->
+    <div class="doc-bab">BAB VII<br>PENUTUP</div>
+    <p class="doc-p">Rencana Kerja Jangka Menengah (RKJM) ${esc(m.nama)} periode ${esc(m.periode)} ini merupakan pedoman perencanaan strategis yang bersifat dinamis dan dimutakhirkan secara berkelanjutan selaras dengan hasil Rapor Pendidikan tahunan serta kebijakan pendidikan nasional. Keberhasilan pencapaian seluruh sasaran dan tindak lanjut Rekomendasi Prioritas maupun Rekomendasi Keseluruhan menuntut sinergi erat antara kepala sekolah, dewan pendidik, tenaga kependidikan, pengawas sekolah, Komite Sekolah, orang tua murid, serta instansi terkait.</p>
+    <p class="doc-p">Dengan tersusunnya dokumen RKJM ini, ${esc(m.nama)} bersama seluruh pemangku kepentingan berkomitmen mengawal dan melaksanakan seluruh program yang telah ditetapkan guna mewujudkan layanan pendidikan dasar yang bermutu, inklusif, dan melahirkan lulusan unggul sesuai Delapan Dimensi Profil Lulusan.</p>
+    <div class="doc-sig-wrap">
+      <div class="doc-sig-box">
+        ${esc(m.kec)}, ${esc(m.tgl)}<br>
+        Kepala ${esc(m.nama)},<br>
+        ${ASSETS.ttdKepsek ? `<img src="${ASSETS.ttdKepsek}" alt="Tanda Tangan">` : `<br><br><br>`}
+        <b><u>${esc(m.kepsek)}</u></b><br>
+        NIP. ${esc(m.nip)}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("rkjmPreview").innerHTML = html;
+}
+
+// ============================================================================
+// PRINT, PAPER SIZE (A4 / F4), WORD EXPORT (.doc), & JSON SAVE/LOAD
+// ============================================================================
+function applyPaperSize() {
+  const val = document.getElementById("paperSelect").value;
+  const sheet = document.getElementById("rkjmPreview");
+  const st = document.getElementById("dynamicPageStyle");
+  if (val === "F4") {
+    sheet.classList.add("paper-f4");
+    st.textContent = "@page { size: 215mm 330mm; margin: 20mm 20mm 20mm 25mm; }";
+  } else {
+    sheet.classList.remove("paper-f4");
+    st.textContent = "@page { size: A4 portrait; margin: 20mm 20mm 20mm 25mm; }";
+  }
+}
+
+function printRKJM() {
+  switchTab("preview");
+  applyPaperSize();
+  setTimeout(() => window.print(), 150);
+}
+
+function exportToWord() {
+  renderRKJMDocument();
+  const paper = document.getElementById("paperSelect").value;
+  const pageSizeCss = paper === "F4" ? "21.5cm 33.0cm" : "21.0cm 29.7cm";
+  const content = document.getElementById("rkjmPreview").innerHTML
+    .replace(/<div class="doc-page-break"><\/div>/g, '<br clear="all" style="page-break-before:always"/>');
+
+  const docHtml = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><title>RKJM ${esc(state.meta.nama)}</title>
+    <style>
+      @page Section1 { size: ${pageSizeCss}; margin: 2.25cm 2.25cm 2.25cm 3.0cm; mso-header-margin: 1.2cm; mso-footer-margin: 1.2cm; }
+      div.Section1 { page: Section1; }
+      body { font-family: Tahoma, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #000; }
+      .doc-cover { text-align: center; }
+      .cov-title { font-size: 22pt; font-weight: bold; }
+      .cov-school { font-size: 26pt; font-weight: bold; margin: 12pt 0; }
+      .cov-inst { font-size: 13pt; font-weight: bold; margin-top: 18pt; }
+      .doc-bab { text-align: center; font-weight: bold; font-size: 12pt; margin-bottom: 12pt; }
+      .doc-h2 { font-weight: bold; font-size: 11pt; margin-top: 12pt; margin-bottom: 4pt; }
+      .doc-h3 { font-weight: bold; font-size: 10.5pt; margin-top: 8pt; margin-bottom: 3pt; }
+      .doc-p { text-align: justify; text-indent: 1.25cm; margin-bottom: 5pt; }
+      .doc-p-noindent { text-align: justify; margin-bottom: 5pt; }
+      .doc-visi { text-align: center; font-weight: bold; margin: 8pt 0; }
+      table.doc-tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.25; margin: 6pt 0 10pt; }
+      table.doc-tbl th { background: #C00000; color: #FFFFFF; font-weight: bold; border: 1px solid #000; padding: 4pt; text-align: center; }
+      table.doc-tbl td { border: 1px solid #000; padding: 3.5pt 4pt; vertical-align: top; }
+      table.doc-tbl tr.grp td { background: #E2E8F0; font-weight: bold; }
+      table.doc-tbl tr.prio-row td { background: #FFF7ED; }
+      table.doc-tbl td.c { text-align: center; }
+      .tag-pbd { font-size: 7.5pt; font-weight: bold; color: #991B1B; background: #FEE2E2; padding: 1pt 3pt; }
+      .tag-all { font-size: 7.5pt; font-weight: bold; color: #1E40AF; background: #DBEAFE; padding: 1pt 3pt; }
+      .bagan-wrap { border: 1.5px solid #000; padding: 8pt; font-size: 8pt; }
+      .bagan-hdr { background: #C00000; color: #fff; text-align: center; padding: 6pt; font-weight: bold; }
+      .bagan-box-h { background: #E2E8F0; text-align: center; font-weight: bold; padding: 3pt; border: 1px solid #000; }
+      .bagan-card-h { background: #C00000; color: #fff; text-align: center; font-weight: bold; padding: 3pt; }
+      .bagan-card-sub { background: #E2E8F0; text-align: center; font-weight: bold; padding: 2pt; }
+      .doc-sig-box { margin-left: 9.5cm; }
+    </style></head>
+    <body><div class="Section1">${content}</div></body></html>`;
+
+  const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+  const a = document.createElement("a");
+  const safeName = (state.meta.nama || "Sekolah").replace(/[^A-Za-z0-9]+/g, "_");
+  a.href = URL.createObjectURL(blob);
+  a.download = `RKJM_${safeName}_${state.meta.periode.replace(/\s+/g,"")}_Integrasi_Rapor.doc`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  logMsg("✔ File Word (.doc) berhasil diekspor dan diunduh.");
+}
+
+function exportProjectJSON() {
+  const payload = { meta: state.meta, laporan: state.laporan, prioritas: state.prioritas, keseluruhan: state.keseluruhan };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Proyek_RKJM_${(state.meta.nama||"Sekolah").replace(/[^A-Za-z0-9]+/g,"_")}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importProjectJSON(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (data.meta) state.meta = Object.assign(state.meta, data.meta);
+      if (Array.isArray(data.laporan)) state.laporan = data.laporan;
+      if (Array.isArray(data.prioritas)) state.prioritas = data.prioritas;
+      if (Array.isArray(data.keseluruhan)) state.keseluruhan = data.keseluruhan;
+      fillMetaInputs();
+      renderAll();
+      logMsg("✔ Proyek JSON berhasil dimuat.");
+    } catch (e) { alert("File JSON tidak valid: " + e.message); }
+  };
+  r.readAsText(f);
+  ev.target.value = "";
+}
+
+// INIT
+loadSampleData();
+</script>
+</body>
+</html>
