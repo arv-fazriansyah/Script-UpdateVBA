@@ -97,6 +97,25 @@ class FileLockedError(Exception):
     """File target masih dipakai aplikasi lain."""
 
 
+def check_internet(log, timeout: int = 5) -> bool:
+    """Cek koneksi internet dengan request ke server versi atau Google DNS."""
+    try:
+        log("Cek koneksi internet...")
+        req = urllib.request.Request(
+            VERSION_URL,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; ARBUpdate/1.0)"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status == 200
+    except Exception:
+        try:
+            # Fallback: cek ke Google DNS (8.8.8.8) via HTTP
+            with urllib.request.urlopen("http://8.8.8.8", timeout=timeout) as resp:
+                return resp.status == 200
+        except Exception:
+            return False
+
+
 def fetch_versi(log) -> str:
     """Ambil versi dari server (TSV/JSON); fallback ke YEAR jika gagal."""
     url = f"{VERSION_URL}?npsn={urllib.parse.quote(str(NPSN))}"
@@ -483,8 +502,13 @@ class App:
             if is_locked(target):
                 raise FileLockedError()
 
+            if not check_internet(self._log):
+                raise RuntimeError("Tidak ada koneksi internet. Periksa jaringan dan coba lagi.")
+
+            self._progress(10)
+
             versi = fetch_versi(self._log)
-            self._progress(15)
+            self._progress(20)
 
             backup(target, self._log)
             self._progress(30)
