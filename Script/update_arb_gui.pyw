@@ -287,7 +287,7 @@ def rename_hasil(target: Path, versi: str, log) -> Path:
 class App:
     def __init__(self):
         self.root = TkinterDnD.Tk()
-        self.root.title(f"UPDATE ARB {YEAR}")
+        self.root.title(f"UPDATE ARB {YEAR} - v1.0.0")
         self.root.resizable(False, False)
         self.root.configure(bg="#0F172A")
 
@@ -336,7 +336,7 @@ class App:
         main.pack(fill="both", expand=True)
 
         ttk.Label(
-            main, text=f"UPDATE ARB {YEAR}", style="Title.TLabel",
+            main, text=f"UPDATE ARB {YEAR}\nv1.0.0", style="Title.TLabel",
             anchor="center", justify="center",
         ).pack(fill="x")
         ttk.Label(
