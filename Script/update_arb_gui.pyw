@@ -97,8 +97,8 @@ class FileLockedError(Exception):
     """File target masih dipakai aplikasi lain."""
 
 
-def check_internet(log, timeout: int = 5) -> bool:
-    """Cek koneksi internet dengan request ke server versi atau Google DNS."""
+def check_internet(log, timeout: int = 20) -> bool:
+    """Cek koneksi internet dengan request ke server versi atau endpoint publik."""
     try:
         log("Cek koneksi internet...")
         req = urllib.request.Request(
@@ -109,8 +109,8 @@ def check_internet(log, timeout: int = 5) -> bool:
             return resp.status == 200
     except Exception:
         try:
-            # Fallback: cek ke Google DNS (8.8.8.8) via HTTP
-            with urllib.request.urlopen("http://8.8.8.8", timeout=timeout) as resp:
+            # Fallback: cek ke endpoint publik yang benar-benar melayani HTTP
+            with urllib.request.urlopen("http://www.google.com", timeout=timeout) as resp:
                 return resp.status == 200
         except Exception:
             return False
