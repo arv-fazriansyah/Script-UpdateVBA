@@ -270,10 +270,24 @@
   .bagan-card-b ul { margin: 0; padding-left: 14px; }
   .bagan-card-b li { margin-bottom: 2px; }
 
-  /* Signature */
-  .doc-sig-wrap { width: 100%; margin-top: 22px; display: flex; justify-content: flex-end; }
-  .doc-sig-box { width: 260px; text-align: left; font-size: 11pt; line-height: 1.4; }
-  .doc-sig-box img { height: 68px; display: block; margin: 4px 0; object-fit: contain; }
+  /* Signature — Sesuai Ketentuan Tata Naskah Dinas (Ruang TTD + Cap Dinas) */
+  .doc-sig-wrap { width: 100%; margin-top: 38px; display: flex; justify-content: flex-end; }
+  .doc-sig-box { width: 280px; text-align: left; font-size: 11pt; line-height: 1.45; }
+  .doc-sig-space {
+    height: var(--sig-gap, 2.8cm);
+    min-height: var(--sig-gap, 2.8cm);
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+  }
+  .doc-sig-box img {
+    max-height: calc(var(--sig-gap, 2.8cm) - 4px);
+    height: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0;
+    object-fit: contain;
+  }
 
   /* PRINT RULES — CLEAN A4 / F4 WITHOUT BROWSER HEADERS OR FOOTERS */
   @page { size: A4 portrait; margin: 20mm 20mm 20mm 25mm; }
@@ -518,6 +532,13 @@
         <select id="paperSelect" style="width:auto;background:#fff;color:#000;padding:4px 8px" onchange="applyPaperSize()">
           <option value="A4">A4 Portrait (210 × 297 mm)</option>
           <option value="F4">F4 / Folio Portrait (215 × 330 mm)</option>
+        </select>
+        <span style="font-size:12px;color:#CBD5E1">Ruang TTD:</span>
+        <select id="sigGapSelect" style="width:auto;background:#fff;color:#000;padding:4px 8px" onchange="applySigGap()">
+          <option value="2.5cm">2,5 cm (4 spasi)</option>
+          <option value="2.8cm" selected>2,8 cm (Standar Dinas)</option>
+          <option value="3.2cm">3,2 cm (Lega + Stempel)</option>
+          <option value="3.6cm">3,6 cm (Ekstra Lega)</option>
         </select>
       </div>
       <div style="display:flex;gap:8px">
@@ -1707,11 +1728,11 @@ function renderRKJMDocument() {
       <div class="cov-title">Periode : ${esc(m.periode)}</div>
       <div class="cov-school">${esc(m.nama)}</div>
       ${ASSETS.logoSekolah ? `<img class="logo-sek" src="${ASSETS.logoSekolah}" alt="Logo Sekolah">` : `<div style="margin:26px auto;width:130px;height:130px;border:1.5px dashed #64748B;display:flex;align-items:center;justify-content:center;font-size:10pt;color:#64748B;font-style:italic">Logo Sekolah<br>(Unggah di Tab 2)</div>`}
-      <!-- <div class="cov-inst">
+      <div class="cov-inst">
         DINAS PENDIDIKAN<br>
         ${esc(m.kab).toUpperCase()}<br>
         ${esc(m.tahun)}
-      </div> -->
+      </div>
     </div>
 
     <div class="doc-page-break"></div>
@@ -1731,10 +1752,11 @@ function renderRKJMDocument() {
     <p class="doc-p">Semoga dokumen ini dapat menjadi acuan nyata dalam meningkatkan mutu layanan pendidikan dan prestasi ${esc(m.nama)}.</p>
     <div class="doc-sig-wrap">
       <div class="doc-sig-box">
-        ${esc(m.kec)}, ${esc(m.tgl)}<br>
-        Kepala ${esc(m.nama)},<br><br><br>
-        <b><u>${esc(m.kepsek)}</u></b><br>
-        NIP. ${esc(m.nip)}
+        <div>${esc(m.kec)}, ${esc(m.tgl)}</div>
+        <div>Kepala ${esc(m.nama)},</div>
+        <div class="doc-sig-space">${ASSETS.ttdKepsek ? `<img src="${ASSETS.ttdKepsek}" alt="Tanda Tangan">` : `&nbsp;`}</div>
+        <div><b><u>${esc(m.kepsek)}</u></b></div>
+        <div>NIP. ${esc(m.nip)}</div>
       </div>
     </div>
 
@@ -2124,11 +2146,11 @@ function renderRKJMDocument() {
     <p class="doc-p">Dengan tersusunnya dokumen RKJM ini, ${esc(m.nama)} bersama seluruh pemangku kepentingan berkomitmen mengawal dan melaksanakan seluruh program yang telah ditetapkan guna mewujudkan layanan pendidikan dasar yang bermutu, inklusif, dan melahirkan lulusan unggul sesuai Delapan Dimensi Profil Lulusan.</p>
     <div class="doc-sig-wrap">
       <div class="doc-sig-box">
-        ${esc(m.kec)}, ${esc(m.tgl)}<br>
-        Kepala ${esc(m.nama)},<br>
-        ${ASSETS.ttdKepsek ? `<img src="${ASSETS.ttdKepsek}" alt="Tanda Tangan">` : `<br><br><br>`}
-        <b><u>${esc(m.kepsek)}</u></b><br>
-        NIP. ${esc(m.nip)}
+        <div>${esc(m.kec)}, ${esc(m.tgl)}</div>
+        <div>Kepala ${esc(m.nama)},</div>
+        <div class="doc-sig-space">${ASSETS.ttdKepsek ? `<img src="${ASSETS.ttdKepsek}" alt="Tanda Tangan">` : `&nbsp;`}</div>
+        <div><b><u>${esc(m.kepsek)}</u></b></div>
+        <div>NIP. ${esc(m.nip)}</div>
       </div>
     </div>
   `;
@@ -2152,18 +2174,31 @@ function applyPaperSize() {
   }
 }
 
+function applySigGap() {
+  const sel = document.getElementById("sigGapSelect");
+  const gap = sel ? sel.value : "2.8cm";
+  const sheet = document.getElementById("rkjmPreview");
+  if (sheet) sheet.style.setProperty("--sig-gap", gap);
+}
+
 function printRKJM() {
   switchTab("preview");
   applyPaperSize();
+  applySigGap();
   setTimeout(() => window.print(), 150);
 }
 
 function exportToWord() {
   renderRKJMDocument();
+  applySigGap();
   const paper = document.getElementById("paperSelect").value;
+  const sigGap = (document.getElementById("sigGapSelect") || {}).value || "2.8cm";
+  const brCountMap = { "2.5cm": 4, "2.8cm": 5, "3.2cm": 6, "3.6cm": 7 };
+  const wordBreaks = "<br>".repeat(brCountMap[sigGap] || 5);
   const pageSizeCss = paper === "F4" ? "21.5cm 33.0cm" : "21.0cm 29.7cm";
   const content = document.getElementById("rkjmPreview").innerHTML
-    .replace(/<div class="doc-page-break"><\/div>/g, '<br clear="all" style="page-break-before:always"/>');
+    .replace(/<div class="doc-page-break"><\/div>/g, '<br clear="all" style="page-break-before:always"/>')
+    .replace(/<div class="doc-sig-space">(&nbsp;|\u00a0)<\/div>/g, `<div class="doc-sig-space-word">${wordBreaks}</div>`);
 
   const docHtml = `
     <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
@@ -2195,7 +2230,10 @@ function exportToWord() {
       .bagan-box-h { background: #E2E8F0; text-align: center; font-weight: bold; padding: 3pt; border: 1px solid #000; }
       .bagan-card-h { background: #C00000; color: #fff; text-align: center; font-weight: bold; padding: 3pt; }
       .bagan-card-sub { background: #E2E8F0; text-align: center; font-weight: bold; padding: 2pt; }
-      .doc-sig-box { margin-left: 9.5cm; }
+      .doc-sig-wrap { margin-top: 28pt; }
+      .doc-sig-box { margin-left: 9.2cm; line-height: 1.45; }
+      .doc-sig-space-word { line-height: 1.5; }
+      .doc-sig-space img { height: 76pt; margin: 8pt 0; }
     </style></head>
     <body><div class="Section1">${content}</div></body></html>`;
 
@@ -2241,6 +2279,7 @@ function importProjectJSON(ev) {
 
 // INIT
 loadSampleData();
+applySigGap();
 </script>
 </body>
 </html>
