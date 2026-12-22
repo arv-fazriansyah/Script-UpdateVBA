@@ -627,7 +627,7 @@ let state = {
     alamat: "[Isi Alamat Lengkap Sekolah]",
     desa: "[Isi Desa/Kelurahan]",
     kec: "[Isi Kecamatan]",
-    kab: "Kabupaten Bandung Barat",
+    kab: "Bandung Barat",
     kepsek: "[Isi Nama Kepala Sekolah]",
     nip: "[Isi NIP Kepala Sekolah]",
     tgl: "Desember 2026",
@@ -751,7 +751,12 @@ function loadFromStorage() {
     if (!raw) return false;
     const data = JSON.parse(raw);
     if (!data || !data.meta || !Array.isArray(data.laporan)) return false;
-    state.meta = Object.assign(state.meta, data.meta);
+    state.meta = Object.assign({
+      alamat: "[Isi Alamat Lengkap Sekolah]",
+      desa: "[Isi Desa/Kelurahan]",
+      kec: "[Isi Kecamatan]",
+      kab: "Bandung Barat"
+    }, state.meta, data.meta);
     state.laporan = data.laporan;
     state.subLaporan = Array.isArray(data.subLaporan) ? data.subLaporan : [];
     state.prioritas = Array.isArray(data.prioritas) ? data.prioritas : [];
@@ -1317,22 +1322,25 @@ function imporResmi(sheets, namaFile) {
   const periodeBaru = `${thnNum} - ${thnNum + 3}`;
 
   if (gantiSekolah) {
+    const keepIfFilled = (curr, placeholder) => (curr && !String(curr).startsWith("[Isi ") && !String(curr).startsWith("[Nama ")) ? curr : placeholder;
     Object.assign(state.meta, {
-      berdiri: "[Isi Tahun Berdiri]",
-      akred: "[Isi Akreditasi]",
-      alamat: "[Isi Alamat Lengkap]",
-      desa: "[Isi Desa/Kelurahan]",
-      kec: "[Isi Kecamatan]",
-      kab: "[Isi Kabupaten/Kota]",
-      kepsek: "[Isi Nama Kepala Sekolah]",
-      nip: "[Isi NIP Kepala Sekolah]",
-      s1: "",
-      serdik: "",
-      visiShort: "[Isi Visi Sekolah]",
-      visiLong: "[Isi Penjabaran Visi Sekolah]"
+      berdiri: keepIfFilled(state.meta.berdiri, "[Isi Tahun Berdiri]"),
+      akred: keepIfFilled(state.meta.akred, "[Isi Akreditasi]"),
+      alamat: keepIfFilled(state.meta.alamat, "[Isi Alamat Lengkap]"),
+      desa: keepIfFilled(state.meta.desa, "[Isi Desa/Kelurahan]"),
+      kec: keepIfFilled(state.meta.kec, "[Isi Kecamatan]"),
+      kab: keepIfFilled(state.meta.kab, "[Isi Kabupaten/Kota]"),
+      kepsek: keepIfFilled(state.meta.kepsek, "[Isi Nama Kepala Sekolah]"),
+      nip: keepIfFilled(state.meta.nip, "[Isi NIP Kepala Sekolah]"),
+      s1: state.meta.s1 || "",
+      serdik: state.meta.serdik || "",
+      visiShort: keepIfFilled(state.meta.visiShort, "[Isi Visi Sekolah]"),
+      visiLong: keepIfFilled(state.meta.visiLong, "[Isi Penjabaran Visi Sekolah]")
     });
-    ASSETS.logoSekolah = "";
-    ASSETS.ttdKepsek = "";
+    if (!state.meta._preserveAssets) {
+      ASSETS.logoSekolah = "";
+      ASSETS.ttdKepsek = "";
+    }
   }
 
   Object.assign(state.meta, {
@@ -1496,7 +1504,7 @@ function loadSampleData() {
     alamat: "[Isi Alamat Lengkap Sekolah]",
     desa: "[Isi Desa/Kelurahan]",
     kec: "[Isi Kecamatan]",
-    kab: "Kabupaten Bandung Barat",
+    kab: "Bandung Barat",
     kepsek: "[Isi Nama Kepala Sekolah]",
     nip: "[Isi NIP Kepala Sekolah]",
     tgl: "Desember 2026",
@@ -2632,6 +2640,19 @@ function importProjectJSON(ev) {
   r.readAsText(f);
   ev.target.value = "";
 }
+
+
+window.applyExternalMeta = function(obj) {
+  if (!obj || typeof obj !== "object") return;
+  Object.keys(obj).forEach(function(k) {
+    if (obj[k] !== "" && obj[k] !== null && obj[k] !== undefined) {
+      state.meta[k] = obj[k];
+    }
+  });
+  state.meta._preserveAssets = true;
+  fillMetaInputs();
+  renderAll();
+};
 
 // INIT
 if (loadFromStorage()) {
