@@ -1,4 +1,4 @@
-v9.22
+v9.23
 
 
-fix normalisasi gelar di ptk
+warning buku masuk ke modal
